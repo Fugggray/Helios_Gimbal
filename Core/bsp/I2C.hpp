@@ -1,5 +1,5 @@
 #pragma once
-#include "stm32f1xx_hal_conf.h"
+#include "stm32f1xx_hal.h"   // 直接包 HAL 总头，它内部会再包 hal_conf.h
 #include "stdint.h"
 #include "error.hpp"
 
