@@ -1,0 +1,26 @@
+# ninja log v7
+62	642	8162910304612428	CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj	e86ba2b6045fe15a
+48	648	8162910304467827	CMakeFiles/Helios_Framework.dir/Core/Src/syscalls.c.obj	fd285669c0c6523d
+42	673	8162910304398458	CMakeFiles/Helios_Framework.dir/Core/Src/sysmem.c.obj	ec9e10cb76b69ff9
+53	711	8162910304517952	CMakeFiles/Helios_Framework.dir/startup_stm32f103xb.s.obj	2bcc5532d727f2ac
+83	713	8162910304826713	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj	224492e77bb44b0c
+115	714	8162910305144218	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj	1bea917d020e4fe2
+149	715	8162910305480005	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj	e1979b53f42e949a
+104	716	8162910305034196	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj	e8a429e6b2cf0dbb
+89	719	8162910304887366	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj	9ab4bc1229066ef7
+121	724	8162910305195438	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj	8db20693f785c358
+137	725	8162910305363651	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj	bd7ee518181f653a
+38	726	8162910304361497	CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_hal_msp.c.obj	cea14872613a5561
+26	726	8162910304254740	CMakeFiles/Helios_Framework.dir/Core/Src/main.c.obj	9e827390de61c27c
+161	729	8162910305591408	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj	d3f91a4c1b220d97
+143	731	8162910305414910	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj	5f3d1a57099313e5
+71	731	8162910304702464	CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj	4244097cdae473ea
+77	733	8162910304763131	CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj	7af42362f0a50bc4
+109	733	8162910305083906	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj	e18b05f036b471e1
+32	735	8162910304313327	CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_it.c.obj	9349a93c2b67f9d
+127	748	8162910305255449	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj	89627c843887bce3
+132	749	8162910305315465	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj	d1c80c98e77f8f2e
+94	750	8162910304932454	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.c.obj	3a55618bac27e5e5
+99	751	8162910304974838	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj	7360a98e4555e804
+155	760	8162910305541559	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_i2c.c.obj	57ddeab547a0f98c
+760	1674	8162910311594448	Helios_Framework.elf	2072aa6c89221d7b
