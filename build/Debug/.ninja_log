@@ -1,5 +1,5 @@
 # ninja log v7
-62	642	8162910304612428	CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj	e86ba2b6045fe15a
+16	152	8163794699965742	CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj	e86ba2b6045fe15a
 48	648	8162910304467827	CMakeFiles/Helios_Framework.dir/Core/Src/syscalls.c.obj	fd285669c0c6523d
 42	673	8162910304398458	CMakeFiles/Helios_Framework.dir/Core/Src/sysmem.c.obj	ec9e10cb76b69ff9
 53	711	8162910304517952	CMakeFiles/Helios_Framework.dir/startup_stm32f103xb.s.obj	2bcc5532d727f2ac
@@ -23,4 +23,4 @@
 94	750	8162910304932454	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.c.obj	3a55618bac27e5e5
 99	751	8162910304974838	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj	7360a98e4555e804
 155	760	8162910305541559	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_i2c.c.obj	57ddeab547a0f98c
-760	1674	8162910311594448	Helios_Framework.elf	2072aa6c89221d7b
+153	315	8163794701326144	Helios_Framework.elf	2072aa6c89221d7b
