@@ -24,6 +24,15 @@ namespace bsp
     CAN::CAN(CAN_HandleTypeDef* hcan)
         : hcan_(hcan)
     {
+        if (hcan_ == nullptr)
+        {
+            while(1);
+        }
+        if(hcan_->Instance != CAN1 )
+        {
+            hcan_ = nullptr;
+            return;
+        }
         Attach();
     }
 
@@ -114,6 +123,12 @@ namespace bsp
         if (status != HAL_OK)
         {
             return ToErrorCode(status);
+        }
+        
+        ErrorCode filter_ret = ConfigFilter(0, 0, CAN_RX_FIFO0, 0);
+        if (filter_ret != ErrorCode::OK)
+        {
+            return filter_ret;
         }
 
         
