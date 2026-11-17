@@ -1246,7 +1246,7 @@
 					"value" : "Path to a CMake toolchain file, read early in the CMake run, that specifies the compilers, toolchain utilities, and target-platform information used when cross-compiling."
 				}
 			],
-			"type" : "UNINITIALIZED",
+			"type" : "FILEPATH",
 			"value" : "D:/stm32cubemx/Helios_Framework/cmake/gcc-arm-none-eabi.cmake"
 		},
 		{

@@ -1,7 +1,7 @@
 #pragma once
 #include "I2C.hpp"
 
-namespace bsp
+namespace module
 {
     struct PhyData
     {
@@ -14,7 +14,7 @@ namespace bsp
     class MPU6050
     {
         public:
-            explicit MPU6050(bsp::I2C& i2c, uint8_t addr_7bit = 0x68);
+            explicit MPU6050(bsp::I2C& i2c);
             bsp::ErrorCode Init();
             bsp::ErrorCode Update();
             bsp::ErrorCode Calibrate(uint16_t n_samples = 1000);
@@ -26,7 +26,6 @@ namespace bsp
             bsp::ErrorCode WriteReg(uint8_t reg, uint8_t value);
             bsp::ErrorCode ReadRegs(uint8_t reg, uint8_t* buf, uint16_t len);
             bsp::I2C& bus_;
-            uint8_t addr_;
             PhyData sample_{};
             float gyro_bias_[3] = {0,0,0};
             bool ready_ = false;

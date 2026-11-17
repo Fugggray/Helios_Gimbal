@@ -1,0 +1,6 @@
+D:/Arm GRU/14.3 rel1/arm-none-eabi/include/c++/14.3.1/cmath:150:3:constexpr float std::atan2(float, float)	16	static
+D:/Arm GRU/14.3 rel1/arm-none-eabi/include/c++/14.3.1/cmath:238:3:constexpr float std::fabs(float)	16	static
+D:/Arm GRU/14.3 rel1/arm-none-eabi/include/c++/14.3.1/cmath:442:3:constexpr float std::sqrt(float)	16	static
+D:/stm32cubemx/Helios_Framework/Core/modules/algro.cpp:6:7:float {anonymous}::wrapAngle(float)	16	static
+D:/stm32cubemx/Helios_Framework/Core/modules/algro.cpp:15:5:module::Algro::Algro()	16	static
+D:/stm32cubemx/Helios_Framework/Core/modules/algro.cpp:16:10:void module::Algro::Update(const module::PhyData&)	56	static

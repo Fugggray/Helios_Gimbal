@@ -1,5 +1,33 @@
 Archive member included to satisfy reference by file (symbol)
 
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_atan2.o)
+                              CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj (atan2f)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_sqrt.o)
+                              CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj (sqrtf)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_sqrt.o)
+                              D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_sqrt.o) (__ieee754_sqrtf)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o)
+                              D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_atan2.o) (__ieee754_atan2f)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_atan.o)
+                              D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o) (atanf)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_fabs.o)
+                              D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o) (fabsf)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_mulsf3.o)
+                              CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj (__aeabi_fmul)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubdf3.o)
+                              CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj (__aeabi_f2d)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivdf3.o)
+                              CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj (__aeabi_ddiv)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_truncdfsf2.o)
+                              CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj (__aeabi_d2f)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubsf3.o)
+                              CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj (__aeabi_fsub)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivsf3.o)
+                              CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj (__aeabi_fdiv)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpsf2.o)
+                              CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj (__aeabi_fcmplt)
+D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_unordsf2.o)
+                              D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_sqrt.o) (__aeabi_fcmpun)
 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-exit.o)
                               D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o (exit)
 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-findfp.o)
@@ -2336,7 +2364,7 @@ Discarded input sections
  .rodata._ZN3bsp12_GLOBAL__N_1L9kMaxStdIdE
                 0x00000000        0x4 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
  .text._ZN3bsp3CANC2EP17CAN_HandleTypeDef
-                0x00000000       0x26 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
+                0x00000000       0x4c CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
  .text._ZN3bsp3CAND2Ev
                 0x00000000       0x18 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
  .text._ZN3bsp3CAN6AttachEv
@@ -2346,7 +2374,7 @@ Discarded input sections
  .text._ZN3bsp3CAN12ConfigFilterEmmmh
                 0x00000000       0xa2 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
  .text._ZN3bsp3CAN5StartEv
-                0x00000000       0x60 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
+                0x00000000       0x7c CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
  .text._ZN3bsp3CAN8TransmitERKNS_6CANMSGE
                 0x00000000       0xac CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
  .text._ZN3bsp3CAN13SetRxCallbackEPFvRKNS_6CANMSGEE
@@ -2437,7 +2465,7 @@ Discarded input sections
                 0x00000000       0x74 CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
  .text._ZN3bsp3I2C8Mem_ReadEtPht
                 0x00000000       0x74 CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
- .debug_info    0x00000000      0xa8a CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
+ .debug_info    0x00000000      0xa90 CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
  .debug_abbrev  0x00000000      0x285 CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
  .debug_aranges
                 0x00000000       0x48 CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
@@ -2483,7 +2511,7 @@ Discarded input sections
  .debug_macro   0x00000000      0x28e CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
  .debug_macro   0x00000000       0x83 CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
  .debug_line    0x00000000      0x66d CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
- .debug_str     0x00000000    0x8124b CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
+ .debug_str     0x00000000    0x81264 CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
  .comment       0x00000000       0x47 CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
  .debug_frame   0x00000000       0xf8 CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
  .ARM.attributes
@@ -2567,7 +2595,7 @@ Discarded input sections
                 0x00000000       0x16 CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
  .text.HAL_UART_ErrorCallback
                 0x00000000       0x16 CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
- .debug_info    0x00000000      0xd5c CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
+ .debug_info    0x00000000      0xd62 CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
  .debug_abbrev  0x00000000      0x3fc CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
  .debug_aranges
                 0x00000000       0xa0 CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
@@ -2613,11 +2641,544 @@ Discarded input sections
  .debug_macro   0x00000000      0x28e CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
  .debug_macro   0x00000000       0x83 CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
  .debug_line    0x00000000      0x87a CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
- .debug_str     0x00000000    0x81431 CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
+ .debug_str     0x00000000    0x8144a CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
  .comment       0x00000000       0x47 CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
  .debug_frame   0x00000000      0x28c CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
  .ARM.attributes
                 0x00000000       0x2d CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .text          0x00000000        0x0 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .data          0x00000000        0x0 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .bss           0x00000000        0x0 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .text._ZN6module7MPU6050C2ERN3bsp3I2CE
+                0x00000000       0x4e CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .text._ZN6module7MPU60508WriteRegEhh
+                0x00000000       0x2a CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .text._ZN6module7MPU60508ReadRegsEhPht
+                0x00000000       0x2e CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .text._ZN6module7MPU60504InitEv
+                0x00000000      0x116 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .text._ZN6module7MPU60506UpdateEv
+                0x00000000      0x1d0 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .text._ZN6module7MPU60509CalibrateEt
+                0x00000000      0x1f4 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_info    0x00000000     0x2089 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_abbrev  0x00000000      0x3ec CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_aranges
+                0x00000000       0x48 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_rnglists
+                0x00000000       0x34 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x488 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0xc16 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x221 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x2e CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x22 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x1c CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x22 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x56 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x51 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x103 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x6a CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x1df CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x1c CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x22 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0xbd CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0xd23 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000     0xe09e CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x6d CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000     0x34a2 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x197 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x5c CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x5bc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x289 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x1cb CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x114 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x1b2 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x27 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x136 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x1bc CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x34 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x3c CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x408 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x57 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x87 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x240 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x287 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x140 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x28e CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x83 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x1f2 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0xc1 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0xed CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x45d CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x712 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x12 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x7b CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x24 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x3c CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x34 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x380 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x16 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x4a CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x34 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x58 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x1e5 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0xe5 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x16 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x3c CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x22 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x16 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x719 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x4f5 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x16 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x719 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x1c CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x4f CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x94 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x75c CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x1f CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x20 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x28 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x2e CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x12 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x88 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x6ac CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x22 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x12 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000      0x158 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x11 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_line    0x00000000      0xd4a CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_str     0x00000000    0x8d585 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .comment       0x00000000       0x47 CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .debug_frame   0x00000000       0xec CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .ARM.attributes
+                0x00000000       0x2d CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0x8 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .group         0x00000000        0xc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .text          0x00000000        0x0 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .data          0x00000000        0x0 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .bss           0x00000000        0x0 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .text._ZSt5atan2ff
+                0x00000000       0x1c CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .text._ZSt4fabsf
+                0x00000000       0x18 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .text._ZSt4sqrtf
+                0x00000000       0x18 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .text._ZN12_GLOBAL__N_19wrapAngleEf
+                0x00000000       0x58 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .text._ZN6module5AlgroC2Ev
+                0x00000000       0x3c CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .text._ZN6module5Algro6UpdateERKNS_7PhyDataE
+                0x00000000      0x2d8 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_info    0x00000000     0x184f CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_abbrev  0x00000000      0x2f2 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_aranges
+                0x00000000       0x48 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_rnglists
+                0x00000000       0x32 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x492 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0xc16 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x221 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x2e CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x22 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x1c CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x22 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x56 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x51 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x103 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x6a CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x1df CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x1c CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x22 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0xbd CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0xd23 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000     0xe09e CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x6d CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000     0x34a2 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x197 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x5c CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x5bc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x289 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x1cb CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x114 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x1b2 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x27 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x136 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x1bc CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x34 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x3c CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x408 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x57 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x87 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x240 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x287 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x140 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x28e CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x83 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x1f2 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0xc1 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0xed CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x45d CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x712 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x12 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x7b CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x24 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x3c CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x34 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x380 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x16 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x4a CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x34 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x58 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x1e5 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0xe5 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x16 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x3c CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x22 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x16 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x719 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x4f5 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x16 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x719 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x1c CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x4f CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x94 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x75c CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x1f CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x20 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x28 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x2e CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x12 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x88 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x10 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x6ac CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x22 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x12 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000      0x158 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x11 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_macro   0x00000000       0x17 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_line    0x00000000      0xc65 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_str     0x00000000    0x8ce1e CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .comment       0x00000000       0x47 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .debug_frame   0x00000000       0xf8 CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .ARM.attributes
+                0x00000000       0x2d CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
+ .text          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_atan2.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_atan2.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_atan2.o)
+ .text.atan2f   0x00000000        0x4 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_atan2.o)
+ .debug_frame   0x00000000       0x20 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_atan2.o)
+ .ARM.attributes
+                0x00000000       0x2d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_atan2.o)
+ .text          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_sqrt.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_sqrt.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_sqrt.o)
+ .text.sqrtf    0x00000000       0x3c D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_sqrt.o)
+ .debug_frame   0x00000000       0x2c D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_sqrt.o)
+ .ARM.attributes
+                0x00000000       0x2d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-wf_sqrt.o)
+ .text          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_sqrt.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_sqrt.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_sqrt.o)
+ .text.__ieee754_sqrtf
+                0x00000000       0xe4 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_sqrt.o)
+ .rodata.tiny   0x00000000        0x4 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_sqrt.o)
+ .rodata.one    0x00000000        0x4 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_sqrt.o)
+ .debug_frame   0x00000000       0x30 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_sqrt.o)
+ .ARM.attributes
+                0x00000000       0x2d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_sqrt.o)
+ .text          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o)
+ .text.__ieee754_atan2f
+                0x00000000      0x110 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o)
+ .rodata.CSWTCH.9
+                0x00000000        0xc D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o)
+ .rodata.CSWTCH.8
+                0x00000000        0xc D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o)
+ .debug_frame   0x00000000       0x38 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o)
+ .ARM.attributes
+                0x00000000       0x2d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-ef_atan2.o)
+ .text          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_atan.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_atan.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_atan.o)
+ .text.atanf    0x00000000      0x22c D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_atan.o)
+ .rodata.atanlo
+                0x00000000       0x10 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_atan.o)
+ .rodata.atanhi
+                0x00000000       0x10 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_atan.o)
+ .debug_frame   0x00000000       0x30 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_atan.o)
+ .ARM.attributes
+                0x00000000       0x2d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_atan.o)
+ .text          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_fabs.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_fabs.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_fabs.o)
+ .text.fabsf    0x00000000        0x8 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_fabs.o)
+ .debug_frame   0x00000000       0x20 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_fabs.o)
+ .ARM.attributes
+                0x00000000       0x2d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_fabs.o)
+ .text          0x00000000      0x168 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_mulsf3.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_mulsf3.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_mulsf3.o)
+ .debug_line_str
+                0x00000000       0xce D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_mulsf3.o)
+ .debug_frame   0x00000000       0x24 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_mulsf3.o)
+ .ARM.attributes
+                0x00000000       0x1d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_mulsf3.o)
+ .text          0x00000000      0x378 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubdf3.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubdf3.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubdf3.o)
+ .debug_line_str
+                0x00000000       0xce D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubdf3.o)
+ .debug_frame   0x00000000       0xac D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubdf3.o)
+ .ARM.attributes
+                0x00000000       0x1d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubdf3.o)
+ .text          0x00000000      0x424 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivdf3.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivdf3.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivdf3.o)
+ .debug_line_str
+                0x00000000       0xce D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivdf3.o)
+ .debug_frame   0x00000000       0x50 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivdf3.o)
+ .ARM.attributes
+                0x00000000       0x1d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivdf3.o)
+ .text          0x00000000       0xa0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_truncdfsf2.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_truncdfsf2.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_truncdfsf2.o)
+ .debug_line_str
+                0x00000000       0xce D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_truncdfsf2.o)
+ .debug_frame   0x00000000       0x24 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_truncdfsf2.o)
+ .ARM.attributes
+                0x00000000       0x1d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_truncdfsf2.o)
+ .text          0x00000000      0x21c D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubsf3.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubsf3.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubsf3.o)
+ .debug_line_str
+                0x00000000       0xce D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubsf3.o)
+ .debug_frame   0x00000000       0x4c D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubsf3.o)
+ .ARM.attributes
+                0x00000000       0x1d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubsf3.o)
+ .text          0x00000000      0x2a0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivsf3.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivsf3.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivsf3.o)
+ .debug_line_str
+                0x00000000       0xce D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivsf3.o)
+ .debug_frame   0x00000000       0x38 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivsf3.o)
+ .ARM.attributes
+                0x00000000       0x1d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_muldivsf3.o)
+ .text          0x00000000       0xec D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpsf2.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpsf2.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpsf2.o)
+ .debug_line_str
+                0x00000000       0xce D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpsf2.o)
+ .debug_frame   0x00000000       0xc8 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpsf2.o)
+ .ARM.attributes
+                0x00000000       0x1d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_cmpsf2.o)
+ .text          0x00000000       0x2c D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_unordsf2.o)
+ .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_unordsf2.o)
+ .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_unordsf2.o)
+ .debug_line_str
+                0x00000000       0xce D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_unordsf2.o)
+ .debug_frame   0x00000000       0x24 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_unordsf2.o)
+ .ARM.attributes
+                0x00000000       0x1d D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp\libgcc.a(_arm_unordsf2.o)
  .text          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-exit.o)
  .data          0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-exit.o)
  .bss           0x00000000        0x0 D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-exit.o)
@@ -2877,6 +3438,8 @@ LOAD CMakeFiles/Helios_Framework.dir/startup_stm32f103xb.s.obj
 LOAD CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
 LOAD CMakeFiles/Helios_Framework.dir/Core/bsp/I2C.cpp.obj
 LOAD CMakeFiles/Helios_Framework.dir/Core/bsp/USART.cpp.obj
+LOAD CMakeFiles/Helios_Framework.dir/Core/modules/MPU6050.cpp.obj
+LOAD CMakeFiles/Helios_Framework.dir/Core/modules/algro.cpp.obj
 LOAD D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libstdc++_nano.a
 LOAD D:/Arm GRU/14.3 rel1/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a
 START GROUP
@@ -3413,7 +3976,7 @@ LOAD linker stubs
  .comment       0x00000046       0x47 CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_hal_msp.c.obj
  .comment       0x00000046       0x47 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
 
-.debug_info     0x00000000     0xb879
+.debug_info     0x00000000     0xb88d
  .debug_info    0x00000000      0x222 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
  .debug_info    0x00000222      0xf13 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.c.obj
  .debug_info    0x00001135      0x704 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
@@ -3426,7 +3989,7 @@ LOAD linker stubs
  .debug_info    0x00009497      0x511 CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_it.c.obj
  .debug_info    0x000099a8     0x10e7 CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_hal_msp.c.obj
  .debug_info    0x0000aa8f       0x30 CMakeFiles/Helios_Framework.dir/startup_stm32f103xb.s.obj
- .debug_info    0x0000aabf      0xdba CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
+ .debug_info    0x0000aabf      0xdce CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
 
 .debug_abbrev   0x00000000     0x1d0c
  .debug_abbrev  0x00000000      0x13f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
@@ -3556,7 +4119,7 @@ LOAD linker stubs
  .debug_macro   0x000176f2      0xd23 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
  .debug_macro   0x00018415      0x197 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
 
-.debug_line     0x00000000     0xb356
+.debug_line     0x00000000     0xb378
  .debug_line    0x00000000      0x597 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
  .debug_line    0x00000597      0xfc1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.c.obj
  .debug_line    0x00001558      0x7c8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
@@ -3569,23 +4132,23 @@ LOAD linker stubs
  .debug_line    0x00009e86      0x5f7 CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_it.c.obj
  .debug_line    0x0000a47d      0x60f CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_hal_msp.c.obj
  .debug_line    0x0000aa8c       0x78 CMakeFiles/Helios_Framework.dir/startup_stm32f103xb.s.obj
- .debug_line    0x0000ab04      0x852 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
+ .debug_line    0x0000ab04      0x874 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
 
-.debug_str      0x00000000    0x840ad
- .debug_str     0x00000000    0x840ad cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
+.debug_str      0x00000000    0x840d1
+ .debug_str     0x00000000    0x840d1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
                               0x804c3 (size before relaxing)
- .debug_str     0x000840ad    0x80ccb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.c.obj
- .debug_str     0x000840ad    0x80bf6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
- .debug_str     0x000840ad    0x808f2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
- .debug_str     0x000840ad    0x80849 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj
- .debug_str     0x000840ad    0x80b42 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj
- .debug_str     0x000840ad    0x8158a cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_i2c.c.obj
- .debug_str     0x000840ad    0x80f63 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
- .debug_str     0x000840ad    0x80fcb CMakeFiles/Helios_Framework.dir/Core/Src/main.c.obj
- .debug_str     0x000840ad    0x8078e CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_it.c.obj
- .debug_str     0x000840ad    0x81150 CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_hal_msp.c.obj
- .debug_str     0x000840ad       0x7e CMakeFiles/Helios_Framework.dir/startup_stm32f103xb.s.obj
- .debug_str     0x000840ad    0x8135f CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
+ .debug_str     0x000840d1    0x80ccb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.c.obj
+ .debug_str     0x000840d1    0x80bf6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
+ .debug_str     0x000840d1    0x808f2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
+ .debug_str     0x000840d1    0x80849 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj
+ .debug_str     0x000840d1    0x80b42 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj
+ .debug_str     0x000840d1    0x8158a cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_i2c.c.obj
+ .debug_str     0x000840d1    0x80f63 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
+ .debug_str     0x000840d1    0x80fcb CMakeFiles/Helios_Framework.dir/Core/Src/main.c.obj
+ .debug_str     0x000840d1    0x8078e CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_it.c.obj
+ .debug_str     0x000840d1    0x81150 CMakeFiles/Helios_Framework.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+ .debug_str     0x000840d1       0x7e CMakeFiles/Helios_Framework.dir/startup_stm32f103xb.s.obj
+ .debug_str     0x000840d1    0x81383 CMakeFiles/Helios_Framework.dir/Core/bsp/CAN.cpp.obj
 
 .debug_frame    0x00000000     0x2c14
  .debug_frame   0x00000000       0x58 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj

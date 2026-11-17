@@ -53,12 +53,15 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/bsp/CAN.cpp
     Core/bsp/I2C.cpp
     Core/bsp/USART.cpp
+    Core/modules/MPU6050.cpp
+    Core/modules/algro.cpp
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     Core/bsp
+    Core/modules
 )
 
 # Add project symbols (macros)
