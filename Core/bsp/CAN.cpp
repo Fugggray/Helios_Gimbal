@@ -160,7 +160,12 @@ namespace bsp
         tx_header.IDE   = CAN_ID_STD;
         tx_header.RTR   = CAN_RTR_DATA;
         tx_header.DLC   = msg.size;
-
+        if(msg.is_ext)
+        {tx_header.ExtId = msg.id;
+        tx_header.IDE = CAN_ID_EXT;}
+        else
+        {tx_header.ExtId = msg.id;
+        tx_header.IDE = CAN_ID_STD;}
         uint32_t mailbox = 0;
         
         HAL_StatusTypeDef status =

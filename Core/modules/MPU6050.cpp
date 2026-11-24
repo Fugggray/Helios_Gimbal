@@ -2,7 +2,6 @@
 #include <math.h>
 namespace module
 {
-    // bus_ 之外的成员都有类内初始值，这里只绑定引用即可（也避免 -Wreorder 警告）
     MPU6050::MPU6050(bsp::I2C& i2c) : bus_(i2c)
     {}
     bsp::ErrorCode MPU6050::WriteReg(uint8_t reg, uint8_t value)

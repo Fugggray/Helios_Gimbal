@@ -11,6 +11,7 @@ namespace bsp
         uint32_t id;
         uint8_t  data[8];
         uint8_t  size;
+        bool is_ext;
     };
 
     class CAN
