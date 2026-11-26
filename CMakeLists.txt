@@ -55,6 +55,11 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/bsp/USART.cpp
     Core/modules/MPU6050.cpp
     Core/modules/algro.cpp
+    Core/modules/OLED.cpp
+    Core/modules/OLED_data.cpp
+    Core/modules/motor.cpp
+    Core/app/app_display.cpp
+    Core/app/app_instances.cpp
 )
 
 # Add include paths
@@ -62,6 +67,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     Core/bsp
     Core/modules
+    Core/app
 )
 
 # Add project symbols (macros)

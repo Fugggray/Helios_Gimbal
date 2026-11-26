@@ -12,6 +12,10 @@ namespace module
     {
         return bus_.Mem_Read(reg, buf, len);
     }
+    bsp::ErrorCode MPU6050::ReadReg8(uint8_t reg, uint8_t& value)
+    {
+        return bus_.Mem_Read(reg, &value, 1);
+    }
     bsp::ErrorCode MPU6050::Init()
     {
         
@@ -56,6 +60,7 @@ namespace module
     {
         if(!ready_)
         {
+            error_count_++;
             return bsp::ErrorCode::ERROR_HAL_ERROR;
         }
         uint8_t buf[14] = {};
@@ -64,13 +69,21 @@ namespace module
             error_count_++;
             return bsp::ErrorCode::ERROR_HAL_ERROR;
         }
-        sample_.acc_g[0] = static_cast<float>(static_cast<int16_t>((buf[0] << 8) | buf[1])) / 8192.0f;
-        sample_.acc_g[1] = static_cast<float>(static_cast<int16_t>((buf[2] << 8) | buf[3])) / 8192.0f;
-        sample_.acc_g[2] = static_cast<float>(static_cast<int16_t>((buf[4] << 8) | buf[5])) / 8192.0f;
+        sample_.raw_acc[0] = static_cast<int16_t>((buf[0] << 8) | buf[1]);
+        sample_.raw_acc[1] = static_cast<int16_t>((buf[2] << 8) | buf[3]);
+        sample_.raw_acc[2] = static_cast<int16_t>((buf[4] << 8) | buf[5]);
 
-        sample_.gyro_dps[0] = static_cast<float>(static_cast<int16_t>((buf[8] << 8) | buf[9])) / 65.5f - gyro_bias_[0];
-        sample_.gyro_dps[1] = static_cast<float>(static_cast<int16_t>((buf[10] << 8) | buf[11])) / 65.5f - gyro_bias_[1];
-        sample_.gyro_dps[2] = static_cast<float>(static_cast<int16_t>((buf[12] << 8) | buf[13])) / 65.5f - gyro_bias_[2];
+        sample_.raw_gyro[0] = static_cast<int16_t>((buf[8] << 8) | buf[9]);
+        sample_.raw_gyro[1] = static_cast<int16_t>((buf[10] << 8) | buf[11]);
+        sample_.raw_gyro[2] = static_cast<int16_t>((buf[12] << 8) | buf[13]);
+
+        sample_.acc_g[0] = static_cast<float>(sample_.raw_acc[0]) / 8192.0f;
+        sample_.acc_g[1] = static_cast<float>(sample_.raw_acc[1]) / 8192.0f;
+        sample_.acc_g[2] = static_cast<float>(sample_.raw_acc[2]) / 8192.0f;
+
+        sample_.gyro_dps[0] = static_cast<float>(sample_.raw_gyro[0]) / 65.5f - gyro_bias_[0];
+        sample_.gyro_dps[1] = static_cast<float>(sample_.raw_gyro[1]) / 65.5f - gyro_bias_[1];
+        sample_.gyro_dps[2] = static_cast<float>(sample_.raw_gyro[2]) / 65.5f - gyro_bias_[2];
 
         sample_.temp_c = static_cast<float>(static_cast<int16_t>((buf[6] << 8) | buf[7])) / 340.0f + 36.53f;
         sample_.timestamp_ms = HAL_GetTick();

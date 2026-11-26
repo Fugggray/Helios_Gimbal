@@ -217,14 +217,33 @@ namespace module
      {
         if(status_ != MotorStatus::idle && status_ != MotorStatus::ready)
         {return bsp::ErrorCode::ERROR_Busy;}
+        if (target_rpm >  config_.max_rpm) target_rpm =  config_.max_rpm;
+        if (target_rpm < -config_.max_rpm) target_rpm = -config_.max_rpm;
 
-        float limited = std::clamp(target_rpm, -config_.max_rpm, config_.max_rpm);
-        uint8_t dir = (limited >= 0) ? 0x00 : 0x01;
-        uint16_t v = (uint16_t)fabsf(limited);
+        uint8_t dir = (target_rpm >= 0) ? 0x00 : 0x01;
+        uint16_t v = (uint16_t)((target_rpm >=0)? target_rpm : -target_rpm);
         uint8_t acc = 10;
-        uint8_t f[] = {config_.node_id, 0xF6, dir, (uint8_t)(v>>8), (uint8_t)(v & 0xFF), acc, 0x00, kChecksum};
+        uint8_t f[8] = {config_.node_id, 0xF6, dir, (uint8_t)(v>>8), (uint8_t)(v & 0xFF), acc, 0x00, kChecksum};
         return PackAndSendCan(f, 8);
      }
+
+     bsp::ErrorCode Motor::SendVel(int16_t target_rpm)
+    {
+    const int32_t max_i = (int32_t)config_.max_rpm;
+
+    int32_t rpm = (int32_t)target_rpm;
+    if (rpm >  max_i) rpm =  max_i;
+    if (rpm < -max_i) rpm = -max_i;
+
+    const uint8_t  dir = (rpm >= 0) ? 0x00 : 0x01;
+    const uint16_t mag = (uint16_t)((rpm >= 0) ? rpm : -rpm);
+
+    uint8_t f[8] = {config_.node_id, 0xF6, dir,
+                    (uint8_t)(mag >> 8), (uint8_t)(mag & 0xFF),
+                    config_.accel, 0x00, kChecksum};
+
+    return PackAndSendCan(f, 8);
+    }
 
      bsp::ErrorCode Motor::SetPos(float deg, uint16_t move_rpm, uint16_t accel)
     {
@@ -236,7 +255,9 @@ namespace module
         uint8_t dir = (pulses >= 0) ? 0x00 : 0x01;
         uint32_t p  = (uint32_t)((pulses >= 0) ? pulses : -pulses);
 
-        uint16_t spd = (uint16_t)std::clamp((float)move_rpm, 0.0f, config_.max_rpm);
+        uint16_t spd = move_rpm;
+        if(spd > config_.max_rpm)
+        {spd = config_.max_rpm;}
 
         uint8_t f[13] = {config_.node_id, 0xFD, dir,
         (uint8_t)(spd >> 8), (uint8_t)(spd & 0xFF),
@@ -269,16 +290,15 @@ namespace module
     }
     void Motor::UpdateFeedback(const uint8_t* d, uint8_t len, uint32_t now)
 {
-    if (len < 2) return;                    // ① 长度检查
+    if (len < 2) return;                   
 
-    const uint8_t code = d[0];              // ② CAN 数据首字节 = 功能码
+    const uint8_t code = d[0];             
 
-    last_feedback_ms_ = now;                      // ③ 刷新"最后通信时刻"
-    rx_flag_    = true;                     // ④ 通知 WaitFrame
-    if (status_ == MotorStatus::offline)    // ⑤ 首次通信 → 升级状态
+    rx_flag_    = true;                    
+    if (status_ == MotorStatus::offline)    
         status_ = MotorStatus::idle;
 
-    switch (code)                           // ⑥ 按功能码分派
+    switch (code)                          
     {
     case 0x3A:                              // 电机状态
         feedback_.status = d[1];
@@ -289,7 +309,7 @@ namespace module
         feedback_.homing_status = d[1];
         break;
 
-    case 0x36: {                            // 实时位置（符号 + 4 字节）
+    case 0x36: {                            // 实时位置
         int32_t raw = (int32_t)((d[2] << 24) | (d[3] << 16) | (d[4] << 8) | d[5]);
         feedback_.pos_raw = (d[1] == 0x01) ? -raw : raw;
         feedback_.pos_deg = RawToDag(config_.pulses_per_rev, feedback_.pos_raw);
@@ -323,6 +343,13 @@ bsp::ErrorCode Motor::SendParam(ParamId id, uint32_t value, bool store)
     return PackAndSendCan(f, n);
 }
 
+bsp::ErrorCode Motor::SendEnable(bool on)
+{
+    uint8_t f[6] = {config_.node_id, 0xF3, 0xAB,
+    (uint8_t)(on ? 0x01 : 0x00), 0x00, kChecksum};
+    return PackAndSendCan(f, 6);
+}
+
 bsp::ErrorCode Motor::PackAndSendCan(const uint8_t* logical, uint8_t len)
 {
     const uint8_t addr = logical[0];
@@ -346,6 +373,27 @@ bsp::ErrorCode Motor::PackAndSendCan(const uint8_t* logical, uint8_t len)
         if (r != bsp::ErrorCode::OK) return r;
         ++packet;
     }
+    return bsp::ErrorCode::OK;
+}
+
+bsp::ErrorCode Motor::Ping(MotorInfo& out)
+{
+    rx_flag_ = false;
+    
+    uint8_t f[3] = {config_.node_id, 0x1F, kChecksum};
+    if(Motor::PackAndSendCan(f, 3) != bsp::ErrorCode::OK)
+    {
+        return bsp::ErrorCode::ERROR_HAL_ERROR;
+    }
+    if(!WaitFrame(200))
+    {
+        return bsp::ErrorCode::ERROR_TimeOut;
+    }
+
+    out.address = config_.node_id;
+    out.firmware_version = 0;
+    out.is_x_firmware = false;
+
     return bsp::ErrorCode::OK;
 }
 

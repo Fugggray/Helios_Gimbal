@@ -1,0 +1,25 @@
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:46:13:int32_t {anonymous}::DagToRaw(int32_t, float)	16	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:50:11:float {anonymous}::RawToDag(uint16_t, int32_t)	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:60:6:module::Motor::Motor(bsp::CAN&, const module::MotorConfig&)	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:66:6:module::Motor::~Motor()	16	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:75:21:bsp::ErrorCode module::Motor::Init()	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:126:21:bsp::ErrorCode module::Motor::Enable(bool)	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:142:11:bool module::Motor::WaitFrame(uint32_t)	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:154:21:bsp::ErrorCode module::Motor::ReadHomingStatus(uint8_t&)	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:165:21:bsp::ErrorCode module::Motor::Home()	40	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:209:21:bsp::ErrorCode module::Motor::Setzero()	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:216:21:bsp::ErrorCode module::Motor::SetVel(float)	40	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:230:21:bsp::ErrorCode module::Motor::SendVel(int16_t)	40	static
+D:/Arm GRU/14.3 rel1/arm-none-eabi/include/c++/14.3.1/bits/stl_algo.h:3624:5:constexpr const _Tp& std::clamp(const _Tp&, const _Tp&, const _Tp&) [with _Tp = float]	24	static
+D:/Arm GRU/14.3 rel1/arm-none-eabi/include/c++/14.3.1/bits/stl_algobase.h:257:5:constexpr const _Tp& std::max(const _Tp&, const _Tp&) [with _Tp = float]	16	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:248:21:bsp::ErrorCode module::Motor::SetPos(float, uint16_t, uint16_t)	72	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:271:21:bsp::ErrorCode module::Motor::Stop()	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:277:10:void module::Motor::Poll(uint32_t)	16	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:285:10:static void module::Motor::OnCanFrame(uint8_t, const uint8_t*, uint8_t)	32	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:291:10:void module::Motor::UpdateFeedback(const uint8_t*, uint8_t, uint32_t)	40	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:332:16:bsp::ErrorCode module::Motor::SendParam(ParamId, uint32_t, bool)	56	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:346:16:bsp::ErrorCode module::Motor::SendEnable(bool)	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:353:16:bsp::ErrorCode module::Motor::PackAndSendCan(const uint8_t*, uint8_t)	64	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:379:16:bsp::ErrorCode module::Motor::Ping(module::MotorInfo&)	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/motor.cpp:400:6:void module::Motor::EnterFault(module::fault_reason)	16	static
+D:/Arm GRU/14.3 rel1/arm-none-eabi/include/c++/14.3.1/bits/stl_algobase.h:233:5:constexpr const _Tp& std::min(const _Tp&, const _Tp&) [with _Tp = float]	16	static

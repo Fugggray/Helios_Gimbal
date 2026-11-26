@@ -18,8 +18,8 @@ namespace module
     {
         uint8_t node_id;
         uint16_t pulses_per_rev;
-        float max_rpm;
-        float accel;
+        uint16_t max_rpm;
+        uint8_t accel;
         uint32_t timeout_ms;
     };
 

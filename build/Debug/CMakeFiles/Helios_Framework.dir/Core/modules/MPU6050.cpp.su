@@ -1,6 +1,7 @@
-D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:6:5:module::MPU6050::MPU6050(bsp::I2C&)	16	static
-D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:8:20:bsp::ErrorCode module::MPU6050::WriteReg(uint8_t, uint8_t)	16	static
-D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:12:20:bsp::ErrorCode module::MPU6050::ReadRegs(uint8_t, uint8_t*, uint16_t)	24	static
-D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:16:20:bsp::ErrorCode module::MPU6050::Init()	24	static
-D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:56:20:bsp::ErrorCode module::MPU6050::Update()	32	static
-D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:81:20:bsp::ErrorCode module::MPU6050::Calibrate(uint16_t)	88	static
+D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:5:5:module::MPU6050::MPU6050(bsp::I2C&)	16	static
+D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:7:20:bsp::ErrorCode module::MPU6050::WriteReg(uint8_t, uint8_t)	16	static
+D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:11:20:bsp::ErrorCode module::MPU6050::ReadRegs(uint8_t, uint8_t*, uint16_t)	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:15:20:bsp::ErrorCode module::MPU6050::ReadReg8(uint8_t, uint8_t&)	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:19:20:bsp::ErrorCode module::MPU6050::Init()	24	static
+D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:59:20:bsp::ErrorCode module::MPU6050::Update()	32	static
+D:/stm32cubemx/Helios_Framework/Core/modules/MPU6050.cpp:93:20:bsp::ErrorCode module::MPU6050::Calibrate(uint16_t)	88	static

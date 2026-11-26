@@ -7,7 +7,7 @@
 				{
 					"directoryIndex" : 1,
 					"id" : "stm32cubemx::@768a070a0fe75716b479",
-					"jsonFile" : "target-stm32cubemx-Debug-a5c3dbc763b56e1436db.json",
+					"jsonFile" : "target-stm32cubemx-Debug-f444c35be24e1b54b34e.json",
 					"name" : "stm32cubemx",
 					"projectIndex" : 0
 				}
@@ -29,7 +29,7 @@
 					"source" : ".",
 					"targetIndexes" : 
 					[
-						0
+						1
 					]
 				},
 				{
@@ -48,7 +48,8 @@
 					"source" : "cmake/stm32cubemx",
 					"targetIndexes" : 
 					[
-						1
+						0,
+						2
 					]
 				}
 			],
@@ -69,23 +70,31 @@
 					"targetIndexes" : 
 					[
 						0,
-						1
+						1,
+						2
 					]
 				}
 			],
 			"targets" : 
 			[
 				{
+					"directoryIndex" : 1,
+					"id" : "FreeRTOS::@768a070a0fe75716b479",
+					"jsonFile" : "target-FreeRTOS-Debug-aabce2c3c54f53b7055c.json",
+					"name" : "FreeRTOS",
+					"projectIndex" : 0
+				},
+				{
 					"directoryIndex" : 0,
 					"id" : "Helios_Framework::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-Helios_Framework-Debug-416b10fbb6bf16a1ae1f.json",
+					"jsonFile" : "target-Helios_Framework-Debug-ce1814d31aecb4f7dbce.json",
 					"name" : "Helios_Framework",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 1,
 					"id" : "STM32_Drivers::@768a070a0fe75716b479",
-					"jsonFile" : "target-STM32_Drivers-Debug-bd2575a1cc6fd9622ba2.json",
+					"jsonFile" : "target-STM32_Drivers-Debug-d3a017f45e41c64eb99a.json",
 					"name" : "STM32_Drivers",
 					"projectIndex" : 0
 				}
