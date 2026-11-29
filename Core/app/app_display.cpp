@@ -21,12 +21,6 @@ AppDisplay::AppDisplay(module::Oled& oled, module::MPU6050& imu, module::Algro& 
 
 bsp::ErrorCode AppDisplay::Init()
 {
-    oled_.OLED_Clear();
-    oled_.OLED_ShowString(0,  0, "Gimbal", kFont);
-    oled_.OLED_ShowString(0, 16, "Helios27", kFont);
-    oled_.OLED_ShowString(0, 32, imu_.IsReady() ? "IMU OK" : "IMU ERR", kFont);   
-    oled_.OLED_Update();
-
     last_MpuAlgro_ms = HAL_GetTick();
     last_render_ms_ = HAL_GetTick();
     last_switch_ms_ = last_render_ms_;

@@ -1,5 +1,5 @@
 #pragma once
-#include "CAN.hpp"
+#include "USART.hpp"
 
 namespace module
 {
@@ -26,7 +26,7 @@ namespace module
     struct MotorInfo
     {
         uint8_t  firmware_version;
-        bool     is_x_firmware;      // true = X 固件（有力矩模式）
+        bool     is_x_firmware;
         uint8_t  address;
     };
 
@@ -38,17 +38,20 @@ namespace module
         offline,
         idle,
     };
+
     enum class fault_reason : uint8_t
     {
         none,
         timeout,
         error,
     };
+
     class Motor
     {
     public:
-        Motor(bsp::CAN& bus_, const MotorConfig& config_);
+        Motor(bsp::USART& uart, const MotorConfig& config);
         ~Motor();
+
         bsp::ErrorCode Ping(MotorInfo& out);
         bsp::ErrorCode Init();
         bsp::ErrorCode Home();
@@ -61,44 +64,55 @@ namespace module
 
         void Poll(uint32_t now_ms);
 
+        /* 轮询收字节并按 0x6B 帧尾切帧分发。
+           控制任务里每周期调一次；WaitFrame 里紧凑循环调它。 */
+        void Pump();
+
+        /* 诊断：Pump 累计收到的字节数（Ping 开始时清零） */
+        uint16_t RxByteCount() const { return dbg_rx_; }
+
         const MotorFeedback& GetFeedback()  const { return feedback_; }
         MotorStatus          GetStatus()    const { return status_; }
         fault_reason         fault()        const { return fault_reason_;}
         bool                 Isready()      const {return status_ == MotorStatus::ready;}
 
-        static void OnCanFrame(uint8_t id, const uint8_t data[8], uint8_t len);
+        static void OnUartFrame(const uint8_t* data, uint16_t len);
 
         bsp::ErrorCode ClearFault();
+
     private:
         enum class ParamId : uint8_t
         {Microstep, ClosedLoopCurrent, OpenLoopCurrent,
         MotorDirection, MotorType, PostionWindow, Heartbeat};
+
         bsp::ErrorCode SendEnable(bool on);
         bsp::ErrorCode SendPos(int32_t pos_raw, uint16_t limited_rpm);
         bsp::ErrorCode SendVel(int16_t target_rpm);
         bsp::ErrorCode SendHoming();
         bsp::ErrorCode SendStop();
         bool WaitFrame(uint32_t timeout_ms);
-        
+
         bsp::ErrorCode SendParam(ParamId id, uint32_t value, bool store);
+        bsp::ErrorCode ReadHomingStatus(uint8_t& out);
+        bsp::ErrorCode SendFrame(const uint8_t* logical, uint8_t len);
 
-        bsp::ErrorCode ReadHomingStatus(uint8_t& out); 
-
-        bsp::ErrorCode PackAndSendCan(const uint8_t*logical, uint8_t len);
-
-        static Motor*Lookup(uint8_t node_id);
+        static Motor* Lookup(uint8_t node_id);
         void EnterFault(fault_reason reason);
         void UpdateFeedback(const uint8_t* data, uint8_t len, uint32_t now);
-        
-        bsp::CAN& bus_;
-        MotorConfig config_;
+
+        bsp::USART&  uart_;
+        MotorConfig  config_;
         MotorFeedback feedback_{};
-        MotorStatus status_ = MotorStatus::offline;
+        MotorStatus  status_ = MotorStatus::offline;
         uint32_t last_feedback_ms_ = 0;
         bool zeroed_ = false;
         bool enabled_ = false;
         volatile bool rx_flag_ = false;
         fault_reason fault_reason_ = fault_reason::none;
+
+        uint8_t  acc_[16]  = {0};     /* Pump 的组帧缓冲 */
+        uint8_t  acc_len_  = 0;
+        uint16_t dbg_rx_   = 0;       /* 诊断用：收到的字节计数 */
     };
 
 }

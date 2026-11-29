@@ -110,35 +110,35 @@
 			[
 				{
 					"backtrace" : 2,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Core/Inc"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Core/Inc"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/include"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/CMSIS/Include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include"
 				}
 			],
 			"language" : "C",

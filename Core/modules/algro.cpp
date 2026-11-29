@@ -12,9 +12,14 @@ float wrapAngle(float angle)
 }
 namespace module
 {
+   
     Algro::Algro() :  attitude_{0.0f, 0.0f, 0.0f}, last_time_ms_(0){}
     void Algro::Update(const PhyData& imu_data)
     {
+        last_gyro_[0] = imu_data.gyro_dps[0];   // X 轴 → roll 角速度
+        last_gyro_[1] = imu_data.gyro_dps[1];   // Y 轴 → pitch 角速度
+        last_gyro_[2] = imu_data.gyro_dps[2];   // Z 轴 → yaw 角速度
+        
         if(last_time_ms_ == 0)
         {
             last_time_ms_ = imu_data.timestamp_ms;

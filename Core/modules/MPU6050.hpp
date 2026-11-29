@@ -24,6 +24,8 @@ namespace module
             bool IsReady() const { return ready_; }
             uint32_t ErrorCount() const { return error_count_; }        
             bsp::ErrorCode ReadReg8(uint8_t reg, uint8_t& value);
+            float LastVariance() const { return last_var_; }
+
 
         private:
             bsp::ErrorCode WriteReg(uint8_t reg, uint8_t value);
@@ -33,6 +35,7 @@ namespace module
             float gyro_bias_[3] = {0,0,0};
             bool ready_ = false;
             uint32_t error_count_ = 0;
+            float last_var_ = 0.0f;
     };
 
 }

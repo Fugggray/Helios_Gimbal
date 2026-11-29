@@ -114,47 +114,47 @@
 			[
 				{
 					"backtrace" : 5,
-					"path" : "D:/stm32cubemx/Helios_Framework/Core/bsp"
+					"path" : "D:/stm32cubemx/helios_gimbal/Core/bsp"
 				},
 				{
 					"backtrace" : 5,
-					"path" : "D:/stm32cubemx/Helios_Framework/Core/modules"
+					"path" : "D:/stm32cubemx/helios_gimbal/Core/modules"
 				},
 				{
 					"backtrace" : 5,
-					"path" : "D:/stm32cubemx/Helios_Framework/Core/app"
+					"path" : "D:/stm32cubemx/helios_gimbal/Core/app"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Core/Inc"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Core/Inc"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/include"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/CMSIS/Include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include"
 				}
 			],
 			"language" : "C",
@@ -203,47 +203,47 @@
 			[
 				{
 					"backtrace" : 5,
-					"path" : "D:/stm32cubemx/Helios_Framework/Core/bsp"
+					"path" : "D:/stm32cubemx/helios_gimbal/Core/bsp"
 				},
 				{
 					"backtrace" : 5,
-					"path" : "D:/stm32cubemx/Helios_Framework/Core/modules"
+					"path" : "D:/stm32cubemx/helios_gimbal/Core/modules"
 				},
 				{
 					"backtrace" : 5,
-					"path" : "D:/stm32cubemx/Helios_Framework/Core/app"
+					"path" : "D:/stm32cubemx/helios_gimbal/Core/app"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Core/Inc"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Core/Inc"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/include"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/CMSIS/Include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include"
 				}
 			],
 			"language" : "ASM",
@@ -278,47 +278,47 @@
 			[
 				{
 					"backtrace" : 5,
-					"path" : "D:/stm32cubemx/Helios_Framework/Core/bsp"
+					"path" : "D:/stm32cubemx/helios_gimbal/Core/bsp"
 				},
 				{
 					"backtrace" : 5,
-					"path" : "D:/stm32cubemx/Helios_Framework/Core/modules"
+					"path" : "D:/stm32cubemx/helios_gimbal/Core/modules"
 				},
 				{
 					"backtrace" : 5,
-					"path" : "D:/stm32cubemx/Helios_Framework/Core/app"
+					"path" : "D:/stm32cubemx/helios_gimbal/Core/app"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Core/Inc"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Core/Inc"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/include"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "D:/stm32cubemx/Helios_Framework/cmake/stm32cubemx/../../Drivers/CMSIS/Include"
+					"path" : "D:/stm32cubemx/helios_gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include"
 				}
 			],
 			"language" : "CXX",
@@ -366,7 +366,7 @@
 				"role" : "flags"
 			},
 			{
-				"fragment" : "-mcpu=cortex-m3  -T \"D:/stm32cubemx/Helios_Framework/STM32F103xx_FLASH.ld\" --specs=nano.specs -Wl,-Map=Helios_Framework.map -Wl,--gc-sections -Wl,--print-memory-usage",
+				"fragment" : "-mcpu=cortex-m3  -T \"D:/stm32cubemx/helios_gimbal/STM32F103xx_FLASH.ld\" --specs=nano.specs -Wl,-Map=Helios_Framework.map -Wl,--gc-sections -Wl,--print-memory-usage",
 				"role" : "flags"
 			},
 			{

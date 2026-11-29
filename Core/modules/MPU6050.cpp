@@ -39,7 +39,7 @@ namespace module
        
         if (WriteReg(0x6B, 0x01) != bsp::ErrorCode::OK ||   // 唤醒 + 时钟源选 X 轴陀螺 PLL
             WriteReg(0x19, 0x04) != bsp::ErrorCode::OK ||   // 采样率 1kHz/(1+4) = 200Hz
-            WriteReg(0x1A, 0x03) != bsp::ErrorCode::OK ||   // DLPF 42Hz
+            WriteReg(0x1A, 0x05) != bsp::ErrorCode::OK ||   // DLPF 10Hz（降噪优先；改回 0x04 = 20Hz 延迟更小）
             WriteReg(0x1B, 0x08) != bsp::ErrorCode::OK ||   // 陀螺量程 ±500°/s（65.5 LSB/(°/s)）
             WriteReg(0x1C, 0x08) != bsp::ErrorCode::OK)     // 加速度量程 ±4g（8192 LSB/g）
         {
@@ -92,42 +92,67 @@ namespace module
 
     bsp::ErrorCode MPU6050::Calibrate(uint16_t n_samples)
     {
-        if(n_samples == 0 || n_samples > 5000)
+        if (n_samples == 0 || n_samples > 5000)
         {
             return bsp::ErrorCode::ERROR_Calibration_Failed;
         }
-        float sum[3] = {0,0,0};
-        float sq[3] = {0,0,0};
-        for(uint16_t i = 0; i < n_samples; i++)
+
+        float sum[3] = {0, 0, 0};
+        float sq[3]  = {0, 0, 0};
+
+        uint16_t ok_cnt   = 0;
+        uint16_t fail_cnt = 0;
+
+        while (ok_cnt < n_samples)
         {
-            if(Update() != bsp::ErrorCode::OK)
+            if (Update() != bsp::ErrorCode::OK)
             {
-                return bsp::ErrorCode::ERROR_Calibration_Failed;
+                if (++fail_cnt > 20)
+                {
+                    last_var_ = -1.0f;
+                    return bsp::ErrorCode::ERROR_Calibration_Failed;
+                }
+                continue;
             }
-            for(int axis = 0; axis < 3; axis++)
+
+            for (int axis = 0; axis < 3; axis++)
             {
-               
                 float raw = sample_.gyro_dps[axis] + gyro_bias_[axis];
                 sum[axis] += raw;
-                sq[axis] += raw * raw;
+                sq[axis]  += raw * raw;
             }
-            HAL_Delay(5);   
+
+            ++ok_cnt;
+            HAL_Delay(5);
         }
-       
-        float mean[3] = {0,0,0};
-        for(int axis = 0; axis < 3; axis++)
+
+        float mean[3] = {0, 0, 0};
+        float max_var = 0.0f;
+
+        for (int axis = 0; axis < 3; axis++)
         {
-            mean[axis] = sum[axis] / n_samples;
-            float variance = (sq[axis] / n_samples) - (mean[axis] * mean[axis]);
-            if(variance > 0.1f)     
+            mean[axis] = sum[axis] / (float)n_samples;
+
+            float variance = (sq[axis] / (float)n_samples) - (mean[axis] * mean[axis]);
+
+            if (variance > max_var)
             {
-                return bsp::ErrorCode::ERROR_Calibration_Failed;
+                max_var = variance;
             }
         }
-        for(int axis = 0; axis < 3; axis++)
+
+        last_var_ = max_var;
+
+        if (max_var > 10.0f)
+        {
+            return bsp::ErrorCode::ERROR_Calibration_Failed;
+        }
+
+        for (int axis = 0; axis < 3; axis++)
         {
             gyro_bias_[axis] = mean[axis];
         }
+
         return bsp::ErrorCode::OK;
     }
 }

@@ -101,23 +101,12 @@ namespace bsp
         // HAL 的 UART 接口是历史遗留的非 const 形参，这里没法避免 const_cast
         uint8_t* p = const_cast<uint8_t*>(data);
 
-        HAL_StatusTypeDef status = HAL_ERROR;
-        switch (work_mode_)
-        {
-            case USARTmode::BLOCK:
-                status = HAL_UART_Transmit(huart_, p, size, kBlockTimeoutMs);
-                break;
-            case USARTmode::IT:
-                // 注意：这里只是"开始发"，函数返回时数据还没上完线。
-                // p 必须活到 HAL_UART_TxCpltCallback，否则发出去的是野数据。
-                status = HAL_UART_Transmit_IT(huart_, p, size);
-                break;
-            case USARTmode::DMA:
-                status = HAL_UART_Transmit_DMA(huart_, p, size);
-                break;
-            default:
-                return ErrorCode::ERROR_Init_Failed;
-        }
+        // 发送一律用阻塞方式：
+        //   IT/DMA 发送是"异步"的，函数返回时数据还没发完，
+        //   调用方的栈缓冲（如 SendParam 里的 f[]）一旦返回就失效 → 发出野数据；
+        //   而且连续发送会返回 HAL_BUSY。
+        //   帧最长十几字节，115200 下阻塞发送只要 ~1ms，值得。
+        HAL_StatusTypeDef status = HAL_UART_Transmit(huart_, p, size, kBlockTimeoutMs);
         return ToErrorCode(status);
     }
 
@@ -183,6 +172,66 @@ namespace bsp
         return ToErrorCode(status);
     }
 
+    // 直接轮询寄存器收字节，完全不依赖中断。
+    // 问答式通信（发一帧、马上等回帧）用它最稳：
+    // 中断 + IDLE 切帧要等总线安静才回调，短帧容易错过；
+    // 而 RDR 只有 1 字节深，等 1ms 再读就已经被后续字节顶掉了。
+    uint16_t USART::PollRaw(uint8_t* out, uint16_t max)
+    {
+        if (huart_ == nullptr || huart_->Instance == nullptr || out == nullptr || max == 0)
+        {
+            return 0;
+        }
+
+        USART_TypeDef* const u = huart_->Instance;
+
+        uint16_t n = 0;
+        while (n < max)
+        {
+            const uint32_t sr = u->SR;
+
+            if (!(sr & (USART_SR_RXNE | USART_SR_ORE)))
+            {
+                break;
+            }
+
+            const uint8_t b = (uint8_t)(u->DR & 0xFFu);
+
+            if (!(sr & USART_SR_ORE))      // 溢出这次的数据不可信，丢掉
+            {
+                out[n++] = b;
+            }
+        }
+        return n;
+    }
+
+    // 直接写寄存器发字节。和 PollRaw 配对，收发走同一条已验证可行的路径。
+    ErrorCode USART::SendRaw(const uint8_t* data, uint16_t size)
+    {
+        if (huart_ == nullptr || huart_->Instance == nullptr || data == nullptr || size == 0)
+        {
+            return ErrorCode::ERROR_Init_Failed;
+        }
+
+        USART_TypeDef* const u = huart_->Instance;
+
+        for (uint16_t i = 0; i < size; ++i)
+        {
+            uint32_t guard = 200000u;
+
+            while (!(u->SR & USART_SR_TXE) && --guard) { }
+
+            if (guard == 0u)                 // 等不到发送寄存器空，直接报错
+            {
+                return ErrorCode::ERROR_HAL_ERROR;
+            }
+
+            u->DR = data[i];
+        }
+
+        return ErrorCode::OK;
+    }
+
     void USART::Rearm(USART* self)
     {
         if (self == nullptr || self->huart_ == nullptr)
@@ -193,8 +242,7 @@ namespace bsp
         if (self->rx_target_ != self->rx_buff_)
         {
             return;
-        }
-        if (self->work_mode_ == USARTmode::IT)
+        }        if (self->work_mode_ == USARTmode::IT)
         {
             HAL_UARTEx_ReceiveToIdle_IT(self->huart_, self->rx_buff_, self->rx_need_);
         }

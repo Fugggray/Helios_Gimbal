@@ -57,7 +57,7 @@ namespace module
 {
    
     
-     Motor::Motor(bsp::CAN& bus, const MotorConfig& config) : bus_(bus), config_(config)
+     Motor::Motor(bsp::USART& uart, const MotorConfig& config) : uart_(uart), config_(config)
      {
         g_registry[config_.node_id] = this;
      };
@@ -73,13 +73,7 @@ namespace module
    
 
      bsp::ErrorCode Motor::Init()
-     {
-        MotorInfo info;
-        if(Ping(info) !=bsp::ErrorCode::OK)
-        {
-            return bsp::ErrorCode::ERROR_TimeOut;
-        }
-
+     {       
         if(Enable(false) != bsp::ErrorCode::OK)
         {
             return bsp::ErrorCode::ERROR_Init_Failed;
@@ -109,7 +103,7 @@ namespace module
         {
             return bsp::ErrorCode::ERROR_Init_Failed;
         }
-         if(SendParam(ParamId::Heartbeat, 200, true) != bsp::ErrorCode::OK)
+         if(SendParam(ParamId::Heartbeat, 0, true) != bsp::ErrorCode::OK)      /* 0 = 关闭心跳保护 */
         {
             return bsp::ErrorCode::ERROR_Init_Failed;
         }
@@ -139,22 +133,61 @@ namespace module
         return bsp::ErrorCode::OK;
      }
 
-     bool Motor::WaitFrame(uint32_t timeout_ms)
-     {
-        uint32_t st = HAL_GetTick();
+    /* 轮询收字节，按 0x6B 帧尾切帧并分发。
+       不依赖中断、不加延时——紧循环调用，115200 下每个字节 87us，
+       循环一次只要几百 ns，绝对不会漏字节。 */
+    void Motor::Pump()
+    {
+        uint8_t tmp[8];
+        const uint16_t n = uart_.PollRaw(tmp, sizeof(tmp));
+        dbg_rx_ += n;
+
+        for (uint16_t i = 0; i < n; ++i)
+        {
+            if (acc_len_ >= sizeof(acc_))
+            {
+                acc_len_ = 0;                /* 溢出保护 */
+            }
+
+            acc_[acc_len_++] = tmp[i];
+
+            if (tmp[i] == kChecksum)         /* 收到帧尾，整帧交给解析 */
+            {
+                /* 每条串口都是点对点：这条线上来的帧就是本电机的。
+                   地址不匹配（且不是广播回应）才丢弃——多电机时各自
+                   有独立串口，不能靠全局表按地址分发。 */
+                if (acc_len_ >= 2u &&
+                    (acc_[0] == config_.node_id || acc_[0] == 0x00u))
+                {
+                    UpdateFeedback(acc_ + 1, (uint8_t)(acc_len_ - 1), HAL_GetTick());
+                }
+
+                acc_len_ = 0;
+            }
+        }
+    }
+
+    bool Motor::WaitFrame(uint32_t timeout_ms)
+    {
+        const uint32_t st = HAL_GetTick();
+
         while ((HAL_GetTick() - st) < timeout_ms)
         {
-            if(rx_flag_ == true)
-            {rx_flag_ = false; return true;}
-            HAL_Delay(1);
+            Pump();                          /* 紧凑轮询，不要加延时 */
+
+            if (rx_flag_ == true)
+            {
+                rx_flag_ = false;
+                return true;
+            }
         }
         return false;
-     }
+    }
 
      bsp::ErrorCode Motor::ReadHomingStatus(uint8_t& out)
      {
         uint8_t f [3] = {config_.node_id, 0x3B, kChecksum};
-        if(PackAndSendCan(f,3) != bsp::ErrorCode::OK)
+        if(SendFrame(f,3) != bsp::ErrorCode::OK)
         {return bsp::ErrorCode::ERROR_HAL_ERROR;}
         if(!WaitFrame(50))
         {return bsp::ErrorCode::ERROR_TimeOut;}
@@ -166,7 +199,7 @@ namespace module
      {
         status_ = MotorStatus::homing;
         uint8_t f[5] = {config_.node_id, 0x9A, 0x03, 0x00, kChecksum};
-        if(PackAndSendCan(f, 5) != bsp::ErrorCode::OK)
+        if(SendFrame(f, 5) != bsp::ErrorCode::OK)
         {return bsp::ErrorCode::ERROR_HAL_ERROR;}
 
         bool     started = false;              
@@ -201,7 +234,7 @@ namespace module
             HAL_Delay(5);
         }
         uint8_t abort[4] = {config_.node_id, 0x9C, 0x48, kChecksum};
-        PackAndSendCan(abort, 4);
+        SendFrame(abort, 4);
         EnterFault(fault_reason::timeout);
         return bsp::ErrorCode::ERROR_TimeOut;        
      }
@@ -210,21 +243,30 @@ namespace module
      {
         uint8_t f[5] = {config_.node_id, 0x93, 0x88, 0x01, kChecksum};
         zeroed_ = true;
-        return PackAndSendCan(f, 5);
+        return SendFrame(f, 5);
      }
 
      bsp::ErrorCode Motor::SetVel(float target_rpm)
      {
-        if(status_ != MotorStatus::idle && status_ != MotorStatus::ready)
+        /* 安全优先：停止指令（速度 0）任何状态下都必须允许发出去，
+           否则一旦进入 fault，就再也停不下来了。 */
+        const bool stopping = (target_rpm > -0.5f && target_rpm < 0.5f);
+
+        if (!stopping && status_ != MotorStatus::idle && status_ != MotorStatus::ready)
         {return bsp::ErrorCode::ERROR_Busy;}
+
         if (target_rpm >  config_.max_rpm) target_rpm =  config_.max_rpm;
         if (target_rpm < -config_.max_rpm) target_rpm = -config_.max_rpm;
 
         uint8_t dir = (target_rpm >= 0) ? 0x00 : 0x01;
         uint16_t v = (uint16_t)((target_rpm >=0)? target_rpm : -target_rpm);
-        uint8_t acc = 10;
+
+        /* 停止时加速度档位用 0：Emm 固件里 0 = 不用曲线，直接停；
+           1~255 数值越大减速越慢（这就是之前 DONE 之后还转好久的原因）。 */
+        uint8_t acc = stopping ? 0u : 10u;
+
         uint8_t f[8] = {config_.node_id, 0xF6, dir, (uint8_t)(v>>8), (uint8_t)(v & 0xFF), acc, 0x00, kChecksum};
-        return PackAndSendCan(f, 8);
+        return SendFrame(f, 8);
      }
 
      bsp::ErrorCode Motor::SendVel(int16_t target_rpm)
@@ -238,11 +280,14 @@ namespace module
     const uint8_t  dir = (rpm >= 0) ? 0x00 : 0x01;
     const uint16_t mag = (uint16_t)((rpm >= 0) ? rpm : -rpm);
 
+    /* 速度为 0 时用加速度档位 0（直接停），否则用配置档位 */
+    const uint8_t acc = (mag == 0u) ? 0u : config_.accel;
+
     uint8_t f[8] = {config_.node_id, 0xF6, dir,
                     (uint8_t)(mag >> 8), (uint8_t)(mag & 0xFF),
-                    config_.accel, 0x00, kChecksum};
+                    acc, 0x00, kChecksum};
 
-    return PackAndSendCan(f, 8);
+    return SendFrame(f, 8);
     }
 
      bsp::ErrorCode Motor::SetPos(float deg, uint16_t move_rpm, uint16_t accel)
@@ -265,13 +310,13 @@ namespace module
         (uint8_t)(p >> 24), (uint8_t)(p >> 16), (uint8_t)(p >> 8), (uint8_t)p,
         0x01, 0x00, kChecksum};
             
-        return PackAndSendCan(f, 13);      
+        return SendFrame(f, 13);      
     }
 
      bsp::ErrorCode Motor::Stop()
     {   
     uint8_t f[5] = { config_.node_id, 0xFE, 0x98, 0x00, kChecksum };
-    return PackAndSendCan(f, 5);
+    return SendFrame(f, 5);
     }
 
     void Motor::Poll(uint32_t now_ms)
@@ -282,11 +327,14 @@ namespace module
         }
     }
 
-    void Motor::OnCanFrame(uint8_t id, const uint8_t* data, uint8_t len)
+    void Motor::OnUartFrame(const uint8_t* data, uint16_t len)
     {
-        Motor* m = g_registry[id];
-        if(m == nullptr) {return;}
-        m->UpdateFeedback(data, len, HAL_GetTick());
+        if (data == nullptr || len < 3) { return; }
+
+        Motor* m = g_registry[data[0]];
+        if (m == nullptr) { return; }
+
+        m->UpdateFeedback(data + 1, (uint8_t)(len - 1), HAL_GetTick());
     }
     void Motor::UpdateFeedback(const uint8_t* d, uint8_t len, uint32_t now)
 {
@@ -294,6 +342,14 @@ namespace module
 
     const uint8_t code = d[0];             
 
+    /* 校验位必须是 0x6B（电机默认固定校验；若改了校验方式要同步改这里） */
+    if (d[len - 1] != kChecksum)
+    {
+        return;
+    }
+
+    last_feedback_ms_ = now;
+    feedback_.stamp_ms = now;
     rx_flag_    = true;                    
     if (status_ == MotorStatus::offline)    
         status_ = MotorStatus::idle;
@@ -310,7 +366,10 @@ namespace module
         break;
 
     case 0x36: {                            // 实时位置
-        int32_t raw = (int32_t)((d[2] << 24) | (d[3] << 16) | (d[4] << 8) | d[5]);
+        int32_t raw = (int32_t)(((uint32_t)d[2] << 24) |
+                                ((uint32_t)d[3] << 16) |
+                                ((uint32_t)d[4] << 8)  |
+                                 (uint32_t)d[5]);
         feedback_.pos_raw = (d[1] == 0x01) ? -raw : raw;
         feedback_.pos_deg = RawToDag(config_.pulses_per_rev, feedback_.pos_raw);
         break;
@@ -340,48 +399,36 @@ bsp::ErrorCode Motor::SendParam(ParamId id, uint32_t value, bool store)
     f[n++] = store ? 0x01 : 0x00;
     for (int i = s.data_len - 1; i >= 0; --i) f[n++] = (value >> (8 * i)) & 0xFF;  // 大端
     f[n++] = kChecksum;
-    return PackAndSendCan(f, n);
+    return SendFrame(f, n);
 }
 
 bsp::ErrorCode Motor::SendEnable(bool on)
 {
     uint8_t f[6] = {config_.node_id, 0xF3, 0xAB,
     (uint8_t)(on ? 0x01 : 0x00), 0x00, kChecksum};
-    return PackAndSendCan(f, 6);
+    return SendFrame(f, 6);
 }
 
-bsp::ErrorCode Motor::PackAndSendCan(const uint8_t* logical, uint8_t len)
+bsp::ErrorCode Motor::SendFrame(const uint8_t* logical, uint8_t len)
 {
-    const uint8_t addr = logical[0];
-    const uint8_t code = logical[1];
-    const uint8_t* body = logical + 2;
-    const uint8_t  body_len = len - 2;
-
-    uint8_t packet = 0;
-    for (uint8_t i = 0; i < body_len; i += 7)
+    if (logical == nullptr || len == 0)
     {
-        uint8_t chunk = (body_len - i > 7) ? 7 : (body_len - i);
-
-        bsp::CANMSG msg{};
-        msg.id     = ((uint32_t)addr << 8) | packet;   // ★ 扩展帧 ID
-        msg.is_ext = true;
-        msg.data[0] = code;                            // 每包都带功能码
-        for (uint8_t k = 0; k < chunk; ++k) msg.data[1 + k] = body[i + k];
-        msg.size = 1 + chunk;
-
-        bsp::ErrorCode r = bus_.Transmit(msg);
-        if (r != bsp::ErrorCode::OK) return r;
-        ++packet;
+        return bsp::ErrorCode::ERROR_Init_Failed;
     }
-    return bsp::ErrorCode::OK;
+
+    return uart_.SendRaw(logical, len);
 }
 
 bsp::ErrorCode Motor::Ping(MotorInfo& out)
 {
     rx_flag_ = false;
-    
-    uint8_t f[3] = {config_.node_id, 0x1F, kChecksum};
-    if(Motor::PackAndSendCan(f, 3) != bsp::ErrorCode::OK)
+    acc_len_ = 0;                        /* 清掉组帧残留 */
+    dbg_rx_  = 0;
+
+    /* 用 3A（读状态）做握手：兼容性最好，任何固件都会回复。
+       （1F 读版本在部分固件/设置下不回，不适合当心跳） */
+    uint8_t f[3] = {config_.node_id, 0x3A, kChecksum};
+    if(Motor::SendFrame(f, 3) != bsp::ErrorCode::OK)
     {
         return bsp::ErrorCode::ERROR_HAL_ERROR;
     }

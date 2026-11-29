@@ -160,8 +160,8 @@
 	"kind" : "cmakeFiles",
 	"paths" : 
 	{
-		"build" : "D:/stm32cubemx/Helios_Framework/build/Debug",
-		"source" : "D:/stm32cubemx/Helios_Framework"
+		"build" : "D:/stm32cubemx/helios_gimbal/build/Debug",
+		"source" : "D:/stm32cubemx/helios_gimbal"
 	},
 	"version" : 
 	{

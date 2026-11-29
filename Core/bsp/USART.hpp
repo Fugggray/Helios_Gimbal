@@ -38,6 +38,17 @@ namespace bsp
         uint8_t* GetRxBuffer() { return rx_buff_; }
         uint16_t GetRxLen() const { return rx_len_; }
 
+        // 直接轮询寄存器收字节，完全不依赖中断。
+        // 适合"发一帧、立刻紧凑轮询收回应"的问答式通信：
+        // 中断 + IDLE 切帧需要总线安静下来才回调，短帧容易错过。
+        // 返回本次实际读到的字节数（0 表示当前没有数据）。
+        uint16_t PollRaw(uint8_t* out, uint16_t max);
+
+        // 直接写寄存器发字节，不经过 HAL。
+        // 和 PollRaw 配对使用，保证收发走同一条已验证可行的路径。
+        // 内部每字节都有等待上限，不会死等。
+        ErrorCode SendRaw(const uint8_t* data, uint16_t size);
+
         static void OnRxEvent(UART_HandleTypeDef* huart, uint16_t size);
         static void OnTxDone(UART_HandleTypeDef* huart);
         static void OnError(UART_HandleTypeDef* huart);

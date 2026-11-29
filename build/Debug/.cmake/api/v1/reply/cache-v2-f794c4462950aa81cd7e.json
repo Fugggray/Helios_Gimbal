@@ -179,7 +179,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "d:/stm32cubemx/Helios_Framework/build/Debug"
+			"value" : "d:/stm32cubemx/helios_gimbal/build/Debug"
 		},
 		{
 			"name" : "CMAKE_CACHE_MAJOR_VERSION",
@@ -671,7 +671,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "D:/stm32cubemx/Helios_Framework/build/Debug/CMakeFiles/pkgRedirects"
+			"value" : "D:/stm32cubemx/helios_gimbal/build/Debug/CMakeFiles/pkgRedirects"
 		},
 		{
 			"name" : "CMAKE_GENERATOR",
@@ -731,7 +731,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "D:/stm32cubemx/Helios_Framework"
+			"value" : "D:/stm32cubemx/helios_gimbal"
 		},
 		{
 			"name" : "CMAKE_INSTALL_PREFIX",
@@ -1247,7 +1247,7 @@
 				}
 			],
 			"type" : "UNINITIALIZED",
-			"value" : "D:/stm32cubemx/Helios_Framework/cmake/gcc-arm-none-eabi.cmake"
+			"value" : "D:/stm32cubemx/helios_gimbal/cmake/gcc-arm-none-eabi.cmake"
 		},
 		{
 			"name" : "CMAKE_VERBOSE_MAKEFILE",
@@ -1287,7 +1287,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "D:/stm32cubemx/Helios_Framework/build/Debug"
+			"value" : "D:/stm32cubemx/helios_gimbal/build/Debug"
 		},
 		{
 			"name" : "Helios_Framework_IS_TOP_LEVEL",
@@ -1311,7 +1311,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "D:/stm32cubemx/Helios_Framework"
+			"value" : "D:/stm32cubemx/helios_gimbal"
 		}
 	],
 	"kind" : "cache",

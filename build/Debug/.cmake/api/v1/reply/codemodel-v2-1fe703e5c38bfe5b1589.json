@@ -80,21 +80,21 @@
 				{
 					"directoryIndex" : 1,
 					"id" : "FreeRTOS::@768a070a0fe75716b479",
-					"jsonFile" : "target-FreeRTOS-Debug-aabce2c3c54f53b7055c.json",
+					"jsonFile" : "target-FreeRTOS-Debug-6ad0f8f5ce807f660b7f.json",
 					"name" : "FreeRTOS",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "Helios_Framework::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-Helios_Framework-Debug-ce1814d31aecb4f7dbce.json",
+					"jsonFile" : "target-Helios_Framework-Debug-2650bbc2751ffd10a364.json",
 					"name" : "Helios_Framework",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 1,
 					"id" : "STM32_Drivers::@768a070a0fe75716b479",
-					"jsonFile" : "target-STM32_Drivers-Debug-d3a017f45e41c64eb99a.json",
+					"jsonFile" : "target-STM32_Drivers-Debug-2e0279aacadb183af55e.json",
 					"name" : "STM32_Drivers",
 					"projectIndex" : 0
 				}
@@ -104,8 +104,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "D:/stm32cubemx/Helios_Framework/build/Debug",
-		"source" : "D:/stm32cubemx/Helios_Framework"
+		"build" : "D:/stm32cubemx/helios_gimbal/build/Debug",
+		"source" : "D:/stm32cubemx/helios_gimbal"
 	},
 	"version" : 
 	{

@@ -1,6 +1,6 @@
-D:/stm32cubemx/Helios_Framework/Core/bsp/I2C.cpp:5:5:bsp::I2C::I2C(I2C_HandleTypeDef*, uint16_t)	24	static
-D:/stm32cubemx/Helios_Framework/Core/bsp/I2C.cpp:10:10:void bsp::I2C::Setmode(bsp::I2Cmode)	16	static
-D:/stm32cubemx/Helios_Framework/Core/bsp/I2C.cpp:14:15:bsp::ErrorCode bsp::I2C::Transmit(const uint8_t*, uint16_t)	40	static
-D:/stm32cubemx/Helios_Framework/Core/bsp/I2C.cpp:50:15:bsp::ErrorCode bsp::I2C::Receive(uint8_t*, uint16_t)	40	static
-D:/stm32cubemx/Helios_Framework/Core/bsp/I2C.cpp:86:15:bsp::ErrorCode bsp::I2C::Mem_Write(uint16_t, const uint8_t*, uint16_t)	48	static
-D:/stm32cubemx/Helios_Framework/Core/bsp/I2C.cpp:110:15:bsp::ErrorCode bsp::I2C::Mem_Read(uint16_t, uint8_t*, uint16_t)	48	static
+D:/stm32cubemx/helios_gimbal/Core/bsp/I2C.cpp:5:5:bsp::I2C::I2C(I2C_HandleTypeDef*, uint16_t)	24	static
+D:/stm32cubemx/helios_gimbal/Core/bsp/I2C.cpp:10:10:void bsp::I2C::Setmode(bsp::I2Cmode)	16	static
+D:/stm32cubemx/helios_gimbal/Core/bsp/I2C.cpp:14:15:bsp::ErrorCode bsp::I2C::Transmit(const uint8_t*, uint16_t)	40	static
+D:/stm32cubemx/helios_gimbal/Core/bsp/I2C.cpp:50:15:bsp::ErrorCode bsp::I2C::Receive(uint8_t*, uint16_t)	40	static
+D:/stm32cubemx/helios_gimbal/Core/bsp/I2C.cpp:86:15:bsp::ErrorCode bsp::I2C::Mem_Write(uint16_t, const uint8_t*, uint16_t)	48	static
+D:/stm32cubemx/helios_gimbal/Core/bsp/I2C.cpp:110:15:bsp::ErrorCode bsp::I2C::Mem_Read(uint16_t, uint8_t*, uint16_t)	48	static
