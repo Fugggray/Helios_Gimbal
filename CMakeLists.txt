@@ -58,7 +58,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/modules/OLED.cpp
     Core/modules/OLED_data.cpp
     Core/modules/motor.cpp
-    Core/app/app_display.cpp
+    Core/app/app_control.cpp
+        Core/app/app_display.cpp
     Core/app/app_instances.cpp
 )
 

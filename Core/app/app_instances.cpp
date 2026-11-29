@@ -9,6 +9,7 @@
 #include "algro.hpp"
 #include "motor.hpp"
 #include "app_display.hpp"
+#include "app_control.hpp"
 
 /* 1 = 打开引脚探测 + 波特率扫描（约 20 秒启动）
    0 = 跳过，直接按 115200 干活（约 3 秒启动）
@@ -19,7 +20,7 @@ extern "C"
 {
 extern I2C_HandleTypeDef  hi2c1;
 extern UART_HandleTypeDef huart1;      /* 电机 1：PA9 = TX, PA10 = RX */
-extern UART_HandleTypeDef huart3;      /* 电机 2：PB10 = TX, PB11 = RX */
+extern UART_HandleTypeDef huart2;      /* yaw 电机：PA2 = TX, PA3 = RX */
 }
 
 namespace
@@ -29,21 +30,28 @@ namespace
 bsp::I2C g_i2c_imu(&hi2c1, 0x68);
 bsp::I2C g_i2c_oled(&hi2c1, 0x3C);
 
-static uint8_t g_m1_rx_buf[64];
-static uint8_t g_m2_rx_buf[64];
+/* ---- 模块对象：必须先创建，后面 AppControl 要引用它们 ---- */
+module::MPU6050 g_imu(g_i2c_imu);
+module::Oled    g_oled(g_i2c_oled);
+module::Algro   g_algro;
 
-bsp::USART g_m1_uart(&huart1, g_m1_rx_buf, sizeof(g_m1_rx_buf));
-bsp::USART g_m2_uart(&huart3, g_m2_rx_buf, sizeof(g_m2_rx_buf));
+/* ---- 串口 + 电机 ----
+   yaw   = USART2 (PA2 = TX, PA3 = RX)
+   pitch = USART1 (PA9 = TX, PA10 = RX)          */
+static uint8_t g_pitch_rx_buf[64];
+static uint8_t g_yaw_rx_buf[64];
+
+bsp::USART g_pitch_uart(&huart1, g_pitch_rx_buf, sizeof(g_pitch_rx_buf));
+bsp::USART g_yaw_uart  (&huart2, g_yaw_rx_buf,   sizeof(g_yaw_rx_buf));
 
 /* 地址 / 3200 脉冲每圈 / 最大 100RPM / 加速度档位 10 / 超时 200ms
    注意：两个电机各占一条独立串口（点对点），所以地址都可以保持出厂默认 1，
    不需要去电机菜单改 ID_Addr。 */
-module::Motor g_motor1(g_m1_uart, {0x01, 3200, 100, 10, 200});
-module::Motor g_motor2(g_m2_uart, {0x01, 3200, 100, 10, 200});
+module::Motor g_pitch(g_pitch_uart, {0x01, 3200, 100, 10, 200});
+module::Motor g_yaw  (g_yaw_uart,   {0x01, 3200, 100, 10, 200});
 
-module::MPU6050 g_imu(g_i2c_imu);
-module::Oled    g_oled(g_i2c_oled);
-module::Algro   g_algro;
+/* ---- 控制环：引用 algro 和两个电机（必须放在它们之后）---- */
+app::AppControl g_ctrl(g_algro, g_yaw, g_pitch);
 
 app::AppDisplay g_disp(g_oled, g_imu, g_algro);
 
@@ -254,13 +262,12 @@ void App_Control_Task(void const* argument)
 
     for (;;)
     {
-        g_motor1.Pump();                 /* 轮询收帧并分发 */
-        g_motor2.Pump();
+        g_pitch.Pump();                 /* 轮询收帧并分发 */
+        g_yaw.Pump();
 
         const uint32_t now = HAL_GetTick();
-        g_motor1.Poll(now);
-        g_motor2.Poll(now);
-
+        g_ctrl.Step(HAL_GetTick());             // 控制
+        g_yaw.Poll(now);  g_pitch.Poll(now);
         osDelayUntil(&last, 5);
     }
 }
@@ -308,9 +315,35 @@ extern "C" void App_Init(void)
     ShowResult(64, 0, r_oled);
     g_oled.OLED_Update();
 
+    /* ================= I2C1 扫描（临时诊断）=================
+       把 I2C1(PB6/PB7) 上能应答的地址列出来，用来确认 MPU 有没有接上。
+         期望看到：060（OLED 0x3C）  104（MPU 0x68）
+         只看到 060 → MPU 没接到 I2C1 上（还插在旧的 PB10/PB11？）
+         看到 105       → MPU 的 AD0 接高了，地址变成 0x69
+       ======================================================= */
+    {
+        g_oled.OLED_ShowString(0, 16, "SCAN", kFont);
+
+        uint8_t cnt = 0;
+        for (uint8_t a = 0x08; a < 0x78 && cnt < 3; ++a)
+        {
+            if (HAL_I2C_IsDeviceReady(&hi2c1, (uint16_t)(a << 1), 2, 3) == HAL_OK)
+            {
+                g_oled.OLED_ShowNum((int16_t)(40 + cnt * 32), 16, a, 3, kFont);
+                ++cnt;
+            }
+        }
+
+        g_oled.OLED_ShowString(0, 32, "want 060/104", kFont);
+        g_oled.OLED_Update();
+        HAL_Delay(4000);
+    }
+    /* ======================================================= */
+
     /* ---------- IMU ---------- */
     const bsp::ErrorCode r_imu = g_imu.Init();
 
+    g_oled.OLED_Clear();
     g_oled.OLED_ShowString(0, 16, "IMU ", kFont);
     ShowResult(64, 16, r_imu);
     g_oled.OLED_Update();
@@ -322,7 +355,7 @@ extern "C" void App_Init(void)
 
     /* ---------- 两个串口都用裸寄存器定到 115200 ---------- */
     RawSetup(&huart1);
-    RawSetup(&huart3);
+    RawSetup(&huart2);
 
     /* 关键：我们完全不用串口中断（收发都是裸寄存器轮询），
        但 CubeMX 在 MspInit 里使能了 USART1/USART3 中断。
@@ -330,14 +363,14 @@ extern "C" void App_Init(void)
        中断风暴会把 CPU 占满 —— 表现就是"HAL_Delay 走不完、Stop() 执行不到"。
        所以这里把串口中断关掉。 */
     HAL_NVIC_DisableIRQ(USART1_IRQn);
-    HAL_NVIC_DisableIRQ(USART3_IRQn);
+    HAL_NVIC_DisableIRQ(USART2_IRQn);
 
     /* ---------- 唤醒电机 ----------
        电机不会跟着 STM32 复位。上一次运行结束时我们把它们置成了
        "不使能（松轴）"，复位后如果直接发查询，有些固件不响应。
        所以先给一个使能命令把它叫醒，再稍等一会儿。 */
-    g_motor1.Enable(true);
-    g_motor2.Enable(true);
+    g_pitch.Enable(true);
+    g_yaw.Enable(true);
     HAL_Delay(150);
 
     /* ---------- 电机 1：握手重试 5 次 ---------- */
@@ -348,9 +381,9 @@ extern "C" void App_Init(void)
 
     for (uint8_t i = 0; i < 5; ++i)
     {
-        r_ping1 = g_motor1.Ping(mi1);
+        r_ping1 = g_pitch.Ping(mi1);
 
-        if (g_motor1.RxByteCount() > rx1_max) { rx1_max = g_motor1.RxByteCount(); }
+        if (g_pitch.RxByteCount() > rx1_max) { rx1_max = g_pitch.RxByteCount(); }
 
         if (r_ping1 == bsp::ErrorCode::OK) { ping1_ok = i + 1; break; }
         HAL_Delay(60);
@@ -365,7 +398,7 @@ extern "C" void App_Init(void)
     {
         for (uint8_t i = 0; i < 3; ++i)
         {
-            r_mot1 = g_motor1.Init();
+            r_mot1 = g_pitch.Init();
             if (r_mot1 == bsp::ErrorCode::OK) { break; }
             HAL_Delay(40);
         }
@@ -382,9 +415,9 @@ extern "C" void App_Init(void)
 
     for (uint8_t i = 0; i < 5; ++i)
     {
-        r_ping2 = g_motor2.Ping(mi2);
+        r_ping2 = g_yaw.Ping(mi2);
 
-        if (g_motor2.RxByteCount() > rx2_max) { rx2_max = g_motor2.RxByteCount(); }
+        if (g_yaw.RxByteCount() > rx2_max) { rx2_max = g_yaw.RxByteCount(); }
 
         if (r_ping2 == bsp::ErrorCode::OK) { ping2_ok = i + 1; break; }
         HAL_Delay(60);
@@ -399,7 +432,7 @@ extern "C" void App_Init(void)
     {
         for (uint8_t i = 0; i < 3; ++i)
         {
-            r_mot2 = g_motor2.Init();
+            r_mot2 = g_yaw.Init();
             if (r_mot2 == bsp::ErrorCode::OK) { break; }
             HAL_Delay(40);
         }
@@ -411,13 +444,31 @@ extern "C" void App_Init(void)
     (void)ping1_ok;
     (void)ping2_ok;
 
-    /* 诊断：把两次握手期间收到的字节数显示出来。
-       0 = 电机完全没回（接线/唤醒问题）；4 = 收到了完整回帧（解析问题）。 */
+    /* 诊断屏：把收到的**字节内容**也显示出来，用来分辨
+         A) 回声     → 显示 001 058 107（就是我们发的 01 3A 6B）
+         B) 截断应答 → 显示 001 058 000（最后一个 6B 丢了）
+         C) 真应答   → 显示 001 058 xxx 107（4 字节，能解析）           */
+    g_oled.OLED_Clear();
     g_oled.OLED_ShowString(0, 0, "RX", kFont);
     g_oled.OLED_ShowNum(24, 0, rx1_max, 3, kFont);
     g_oled.OLED_ShowNum(72, 0, rx2_max, 3, kFont);
+
+    /* M1（pitch）收到的前 3 字节 */
+    g_oled.OLED_ShowString(0, 16, "1", kFont);
+    g_oled.OLED_ShowNum(16,  16, g_pitch.DbFrameByte(0), 3, kFont);
+    g_oled.OLED_ShowNum(48,  16, g_pitch.DbFrameByte(1), 3, kFont);
+    g_oled.OLED_ShowNum(80,  16, g_pitch.DbFrameByte(2), 3, kFont);
+
+    /* M2（yaw）收到的前 3 字节 */
+    g_oled.OLED_ShowString(0, 32, "2", kFont);
+    g_oled.OLED_ShowNum(16,  32, g_yaw.DbFrameByte(0), 3, kFont);
+    g_oled.OLED_ShowNum(48,  32, g_yaw.DbFrameByte(1), 3, kFont);
+    g_oled.OLED_ShowNum(80,  32, g_yaw.DbFrameByte(2), 3, kFont);
+
+    g_oled.OLED_ShowString(0, 48, "1=058=echo", kFont);
+
     g_oled.OLED_Update();
-    HAL_Delay(1200);
+    HAL_Delay(6000);
 
     /* ---------- IMU 零偏校准 ---------- */
     if (r_imu == bsp::ErrorCode::OK)
@@ -426,75 +477,26 @@ extern "C" void App_Init(void)
     }
 
     /* ---------- 运动测试：各转一小段，然后【急停 + 断使能】 ---------- */
+    /* ---------- 控制环启动 ----------
+       三个前提都满足才上力矩：
+         IMU 初始化成功（有姿态反馈）
+         两个电机握手 + 初始化都成功（能接收速度命令）
+       任何一项失败 → 保持失能（松轴），避免盲目上电 */
+    const bool all_ready = (r_imu     == bsp::ErrorCode::OK) &&
+                           (r_mot1    == bsp::ErrorCode::OK) &&   /* pitch */
+                           (r_mot2    == bsp::ErrorCode::OK);    /* yaw   */
+
     g_oled.OLED_Clear();
-    g_oled.OLED_ShowString(0, 0, "MOTOR TEST", kFont);
+    g_oled.OLED_ShowString(0, 0, "GIMBAL", kFont);
+    g_oled.OLED_ShowString(0, 16, all_ready ? "ARMED" : "SAFE (off)", kFont);
     g_oled.OLED_Update();
 
-    if (r_mot1 == bsp::ErrorCode::OK)
+    if (all_ready)
     {
-        g_oled.OLED_ShowString(0, 16, "M1 5RPM", kFont);
-        g_oled.OLED_Update();
-
-        g_motor1.SetVel(5.0f);        /* 5 RPM：云台轴很慢，30 太快 */
-
-        /* 倒计时 5→1，每格 300ms，共 1.5 秒。
-           既能确认 HAL_Delay 正常，也能让你看到持续时间。 */
-        for (uint8_t i = 0; i < 5; ++i)
-        {
-            g_oled.OLED_ShowNum(96, 16, 5u - i, 1, kFont);
-            g_oled.OLED_Update();
-            HAL_Delay(300);
-        }
-
-        /* 爆发式反复急停：单帧可能被漏掉，连发 10 次更保险 */
-        for (uint8_t i = 0; i < 10; ++i)
-        {
-            g_motor1.Stop();          /* 01 FE 98 00 6B  立即停止 */
-            g_motor1.Enable(false);   /* 01 F3 AB 00 00 6B  断使能（松轴） */
-            HAL_Delay(30);
-        }
-
-        g_oled.OLED_ShowString(0, 16, "M1 STOPPED", kFont);
-        g_oled.OLED_Update();
-    }
-    else
-    {
-        g_oled.OLED_ShowString(0, 16, "M1 SKIP", kFont);
-        g_oled.OLED_Update();
+        g_ctrl.SetTarget(0.0f, 0.0f);      /* 目标：回零（增稳模式） */
+        g_ctrl.Enable(true);               /* 上力矩 */
     }
 
-    if (r_mot2 == bsp::ErrorCode::OK)
-    {
-        g_oled.OLED_ShowString(0, 32, "M2 5RPM", kFont);
-        g_oled.OLED_Update();
-
-        g_motor2.SetVel(5.0f);
-
-        for (uint8_t i = 0; i < 5; ++i)
-        {
-            g_oled.OLED_ShowNum(96, 32, 5u - i, 1, kFont);
-            g_oled.OLED_Update();
-            HAL_Delay(300);
-        }
-
-        for (uint8_t i = 0; i < 10; ++i)
-        {
-            g_motor2.Stop();
-            g_motor2.Enable(false);
-            HAL_Delay(30);
-        }
-
-        g_oled.OLED_ShowString(0, 32, "M2 STOPPED", kFont);
-        g_oled.OLED_Update();
-    }
-    else
-    {
-        g_oled.OLED_ShowString(0, 32, "M2 SKIP", kFont);
-        g_oled.OLED_Update();
-    }
-
-    g_oled.OLED_ShowString(0, 48, "DONE", kFont);
-    g_oled.OLED_Update();
     HAL_Delay(1500);
 }
 

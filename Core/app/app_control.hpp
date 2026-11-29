@@ -2,7 +2,6 @@
 
 #include <stdint.h>
 #include "motor.hpp"
-#include "error.hpp"
 #include "OLED.hpp"
 #include "MPU6050.hpp"
 #include "algro.hpp"
@@ -27,7 +26,7 @@ namespace app
         void Enable(bool on);
         bool Enabled() const;
         void  SetTarget(float yaw_deg, float pitch_deg);
-        float YawCmd()   const;                      // 给显示/调试看
+        float YawCmd()   const;                    
         float PitchCmd() const;
 
 

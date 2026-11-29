@@ -71,6 +71,14 @@ namespace module
         /* 诊断：Pump 累计收到的字节数（Ping 开始时清零） */
         uint16_t RxByteCount() const { return dbg_rx_; }
 
+        /* 诊断：最近一次"切出来的一帧"的前 4 字节，用来分辨
+           收到的是自己的回声、还是电机的真应答、还是被截断的应答 */
+        uint8_t DbFrameByte(uint8_t i) const
+        {
+            return (i < 4u) ? dbg_frame_[i] : 0u;
+        }
+        uint8_t DbFrameLen() const { return dbg_frame_len_; }
+
         const MotorFeedback& GetFeedback()  const { return feedback_; }
         MotorStatus          GetStatus()    const { return status_; }
         fault_reason         fault()        const { return fault_reason_;}
@@ -104,6 +112,7 @@ namespace module
         MotorConfig  config_;
         MotorFeedback feedback_{};
         MotorStatus  status_ = MotorStatus::offline;
+        uint8_t      last_code_ = 0;   /* 最近一帧的功能码，用于判别"某条命令有没有被应答" */
         uint32_t last_feedback_ms_ = 0;
         bool zeroed_ = false;
         bool enabled_ = false;
@@ -113,6 +122,15 @@ namespace module
         uint8_t  acc_[16]  = {0};     /* Pump 的组帧缓冲 */
         uint8_t  acc_len_  = 0;
         uint16_t dbg_rx_   = 0;       /* 诊断用：收到的字节计数 */
+
+        /* 最近一次发送的内容：用来过滤"自己的回声"
+           （TX 若串到 RX 上，会把发出去的字节当成电机的应答） */
+        uint8_t  tx_buf_[16] = {0};
+        uint8_t  tx_len_     = 0;
+
+        /* 诊断：最近切出来的一帧 */
+        uint8_t  dbg_frame_[4] = {0};
+        uint8_t  dbg_frame_len_ = 0;
     };
 
 }

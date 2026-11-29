@@ -79,31 +79,31 @@ namespace module
             return bsp::ErrorCode::ERROR_Init_Failed;
         }
 
-        if(SendParam(ParamId::Microstep, 16, true) != bsp::ErrorCode::OK)
+        if(SendParam(ParamId::Microstep, 16, false) != bsp::ErrorCode::OK)
         {
             return bsp::ErrorCode::ERROR_Init_Failed;
         }
-        if(SendParam(ParamId::ClosedLoopCurrent, 1000, true) != bsp::ErrorCode::OK)
+        if(SendParam(ParamId::ClosedLoopCurrent, 1000, false) != bsp::ErrorCode::OK)
         {
             return bsp::ErrorCode::ERROR_Init_Failed;
         }
-        if(SendParam(ParamId::OpenLoopCurrent, 1000, true) != bsp::ErrorCode::OK)
+        if(SendParam(ParamId::OpenLoopCurrent, 1000, false) != bsp::ErrorCode::OK)
         {
             return bsp::ErrorCode::ERROR_Init_Failed;
         }
-        if(SendParam(ParamId::MotorDirection, 1, true) != bsp::ErrorCode::OK)
+        if(SendParam(ParamId::MotorDirection, 1, false) != bsp::ErrorCode::OK)
         {
             return bsp::ErrorCode::ERROR_Init_Failed;
         }
-        if(SendParam(ParamId::MotorType, 0x19, true) != bsp::ErrorCode::OK)
+        if(SendParam(ParamId::MotorType, 0x19, false) != bsp::ErrorCode::OK)
         {
             return bsp::ErrorCode::ERROR_Init_Failed;
         }
-         if(SendParam(ParamId::PostionWindow, 8, true) != bsp::ErrorCode::OK)
+         if(SendParam(ParamId::PostionWindow, 8, false) != bsp::ErrorCode::OK)
         {
             return bsp::ErrorCode::ERROR_Init_Failed;
         }
-         if(SendParam(ParamId::Heartbeat, 0, true) != bsp::ErrorCode::OK)      /* 0 = 关闭心跳保护 */
+         if(SendParam(ParamId::Heartbeat, 0, false) != bsp::ErrorCode::OK)      /* 0 = 关闭心跳保护 */
         {
             return bsp::ErrorCode::ERROR_Init_Failed;
         }
@@ -136,6 +136,29 @@ namespace module
     /* 轮询收字节，按 0x6B 帧尾切帧并分发。
        不依赖中断、不加延时——紧循环调用，115200 下每个字节 87us，
        循环一次只要几百 ns，绝对不会漏字节。 */
+    /* 依据功能码给出该应答帧的【总长度】；0 表示未知，退回"扫 0x6B"。
+       为什么需要它：协议用固定 0x6B 做校验，而数据里也可能出现 0x6B
+       （比如位置/速度的高字节）。如果只靠"遇到 0x6B 就切帧"，
+       数据里带 0x6B 时就会提前切断，得到一帧错位的数据。
+       知道长度后就能按长度收齐、再校验末尾是不是 0x6B。 */
+    static uint8_t ExpectedFrameLen(uint8_t code)
+    {
+        switch (code)
+        {
+        case 0x3A: return 4;   /* 地址 + 3A + 状态   + 6B */
+        case 0x3B: return 4;   /* 地址 + 3B + 回零状态 + 6B */
+        case 0x35: return 6;   /* 地址 + 35 + 方向 + 速度(2) + 6B */
+        case 0x36: return 8;   /* 地址 + 36 + 方向 + 位置(4) + 6B */
+        case 0xF3:             /* 使能控制确认 */
+        case 0xF5:             /* 力矩模式确认 */
+        case 0xF6:             /* 速度模式确认 */
+        case 0xFE: return 4;   /* 立即停止确认：地址 + 码 + 02 + 6B */
+        default:   return 0;   /* 其它（参数读写等）：长度不定 */
+        }
+    }
+
+    /* 轮询收字节、切帧并分发。不依赖中断、不加延时：
+       115200 下每个字节 87us，紧循环一次只要几百 ns，不会漏。 */
     void Motor::Pump()
     {
         uint8_t tmp[8];
@@ -144,6 +167,20 @@ namespace module
 
         for (uint16_t i = 0; i < n; ++i)
         {
+            /* 诊断：滚动记录"最近收到的 4 个字节"，不管能不能切成帧。
+               这样即使帧长不匹配、没有被分发，屏幕上也能看到原始字节，
+               用来分辨"回声 / 截断的应答 / 完全没收到"。 */
+            for (uint8_t k = 0; k < 3u; ++k)
+            {
+                dbg_frame_[k] = dbg_frame_[k + 1u];
+            }
+            dbg_frame_[3] = tmp[i];
+
+            if (dbg_frame_len_ < 4u)
+            {
+                ++dbg_frame_len_;
+            }
+
             if (acc_len_ >= sizeof(acc_))
             {
                 acc_len_ = 0;                /* 溢出保护 */
@@ -151,22 +188,61 @@ namespace module
 
             acc_[acc_len_++] = tmp[i];
 
-            if (tmp[i] == kChecksum)         /* 收到帧尾，整帧交给解析 */
+            /* 只有一个字节时还判断不了功能码，先收着 */
+            if (acc_len_ < 2u)
             {
-                /* 每条串口都是点对点：这条线上来的帧就是本电机的。
-                   地址不匹配（且不是广播回应）才丢弃——多电机时各自
-                   有独立串口，不能靠全局表按地址分发。 */
-                if (acc_len_ >= 2u &&
-                    (acc_[0] == config_.node_id || acc_[0] == 0x00u))
-                {
-                    UpdateFeedback(acc_ + 1, (uint8_t)(acc_len_ - 1), HAL_GetTick());
-                }
-
-                acc_len_ = 0;
+                continue;
             }
+
+            const uint8_t want = ExpectedFrameLen(acc_[1]);
+            bool frame_ready = false;
+
+            if (want != 0u)
+            {
+                if (acc_len_ == want)
+                {
+                    frame_ready = (acc_[want - 1u] == kChecksum);   /* 末尾必须是 6B */
+                }
+                else if (acc_len_ > want)
+                {
+                    acc_len_ = 0;                /* 长度超了，这帧废掉，重新找帧头 */
+                    continue;
+                }
+            }
+            else if (tmp[i] == kChecksum)
+            {
+                frame_ready = true;              /* 未知长度：退回扫 0x6B */
+            }
+
+            if (!frame_ready)
+            {
+                continue;
+            }
+
+            /* 回声过滤：内容和刚发的完全一样且长度相同才丢。
+               我们发 3 字节查询，电机的 3A 应答是 4 字节，
+               靠长度就能分开，不会误杀真应答。 */
+            bool is_echo = false;
+
+            if (acc_len_ == tx_len_ && tx_len_ > 0u)
+            {
+                bool same = true;
+
+                for (uint8_t k = 0; k < acc_len_; ++k)
+                {
+                    if (acc_[k] != tx_buf_[k]) { same = false; break; }
+                }
+                is_echo = same;
+            }
+
+            if (!is_echo && acc_len_ >= 3u && acc_[0] >= 1u && acc_[0] <= 32u)
+            {
+                UpdateFeedback(acc_ + 1, (uint8_t)(acc_len_ - 1), HAL_GetTick());
+            }
+
+            acc_len_ = 0;
         }
     }
-
     bool Motor::WaitFrame(uint32_t timeout_ms)
     {
         const uint32_t st = HAL_GetTick();
@@ -350,6 +426,7 @@ namespace module
 
     last_feedback_ms_ = now;
     feedback_.stamp_ms = now;
+    last_code_  = code;                     /* 记下这帧是什么功能的应答 */
     rx_flag_    = true;                    
     if (status_ == MotorStatus::offline)    
         status_ = MotorStatus::idle;
@@ -416,32 +493,61 @@ bsp::ErrorCode Motor::SendFrame(const uint8_t* logical, uint8_t len)
         return bsp::ErrorCode::ERROR_Init_Failed;
     }
 
+    /* 记下这次发的内容：接收时用来识别"自己的回声"。
+       TX 和 RX 若因走线耦合/板上串扰而串在一起，
+       我们会把自己发的字节当成电机的应答，导致假成功。 */
+    tx_len_ = (len > sizeof(tx_buf_)) ? (uint8_t)sizeof(tx_buf_) : len;
+    for (uint8_t i = 0; i < tx_len_; ++i)
+    {
+        tx_buf_[i] = logical[i];
+    }
+
     return uart_.SendRaw(logical, len);
 }
 
 bsp::ErrorCode Motor::Ping(MotorInfo& out)
 {
-    rx_flag_ = false;
-    acc_len_ = 0;                        /* 清掉组帧残留 */
-    dbg_rx_  = 0;
+    /* 依次尝试两个地址：
+        ① 当前地址（出厂默认 1）—— 绝大多数固件对它的查询会回复
+        ② 广播地址 0x00        —— 备用；有些固件对广播的查询不回复
+       谁先回就算谁，回帧里的地址会被 Pump() 学下来，后面命令自动对齐。 */
+    const uint8_t kAddrs[2] = {config_.node_id, 0x00u};
 
-    /* 用 3A（读状态）做握手：兼容性最好，任何固件都会回复。
-       （1F 读版本在部分固件/设置下不回，不适合当心跳） */
-    uint8_t f[3] = {config_.node_id, 0x3A, kChecksum};
-    if(Motor::SendFrame(f, 3) != bsp::ErrorCode::OK)
+    for (uint8_t a = 0; a < 2u; ++a)
     {
-        return bsp::ErrorCode::ERROR_HAL_ERROR;
-    }
-    if(!WaitFrame(200))
-    {
-        return bsp::ErrorCode::ERROR_TimeOut;
+        rx_flag_   = false;
+        acc_len_   = 0;                  /* 清掉组帧残留 */
+        dbg_rx_    = 0;
+        last_code_ = 0;                  /* 清掉上一帧的功能码 */
+
+        uint8_t f[3] = {kAddrs[a], 0x3A, kChecksum};
+
+        if (Motor::SendFrame(f, 3) != bsp::ErrorCode::OK)
+        {
+            continue;
+        }
+
+        if (!WaitFrame(150))
+        {
+            continue;
+        }
+
+        /* 收到的必须确实是 3A（读状态）的应答。
+           否则噪声凑出的"合法帧"也会让握手假成功
+           —— 电机不上电时 RX 悬空，收进噪声是必然的。 */
+        if (last_code_ != 0x3A)
+        {
+            continue;
+        }
+
+        out.address = config_.node_id;
+        out.firmware_version = 0;
+        out.is_x_firmware = false;
+
+        return bsp::ErrorCode::OK;
     }
 
-    out.address = config_.node_id;
-    out.firmware_version = 0;
-    out.is_x_firmware = false;
-
-    return bsp::ErrorCode::OK;
+    return bsp::ErrorCode::ERROR_TimeOut;
 }
 
 void Motor::EnterFault(fault_reason reason)
