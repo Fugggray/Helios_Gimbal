@@ -2,15 +2,10 @@
 
 #include <math.h>
 
-/* ============================================================================
- *  这里刻意不使用 printf / sscanf：
- *    - newlib 的浮点格式化会把几 KB 的代码拉进固件（64KB Flash 很紧张）
- *    - 手写解析/格式化只要几十行，占用极小、行为可控
- * ========================================================================== */
 
 namespace
 {
-/* 从字符串里解析一个十进制浮点数（支持正负号和小数点） */
+
 float ParseF(const char*& p)
 {
     while (*p == ' ' || *p == '\t') { ++p; }
@@ -72,10 +67,10 @@ void AppendInt(char*& dst, int32_t v, uint8_t min_digits)
     }
 }
 
-/* 追加一个保留 1 位小数的浮点数 */
+
 void AppendF1(char*& dst, float v)
 {
-    if (v != v) { v = 0.0f; }               /* NaN 保护 */
+    if (v != v) { v = 0.0f; }               
 
     int32_t q = (int32_t)(v * 10.0f + ((v >= 0.0f) ? 0.5f : -0.5f));
     bool neg = (q < 0);
@@ -142,7 +137,7 @@ void AppComm::Step()
                 ovf_ = false;
             }
         }
-        else if (c == '\b' || c == 0x7F)        /* 退格/删除 */
+        else if (c == '\b' || c == 0x7F)       
         {
             if (len_ > 0u) { --len_; }
         }
@@ -152,7 +147,7 @@ void AppComm::Step()
         }
         else
         {
-            ovf_ = true;                        /* 超长，丢弃整行 */
+            ovf_ = true;                       
         }
     }
 }

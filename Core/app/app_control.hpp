@@ -25,22 +25,22 @@ namespace app
         module::Motor& yaw_;
         module::Motor& pitch_;
 
-        float tgt_yaw_   = 0.0f;    /* 目标角（用户设定，含软限位夹紧） */
+        float tgt_yaw_   = 0.0f;    
         float tgt_pitch_ = 0.0f;
-        float app_yaw_   = 0.0f;    /* 目标平滑后的值（变化率限制） */
+        float app_yaw_   = 0.0f;    
         float app_pitch_ = 0.0f;
-        float cmd_yaw_   = 0.0f;    /* 上一拍输出（DOB 要用） */
+        float cmd_yaw_   = 0.0f;   
         float cmd_pitch_ = 0.0f;
         bool  enabled_   = false;
 
         /* ---- 前馈参数 ---- */
-        float grav_ff_    = 0.0f;   /* 重力前馈系数（RPM），0 = 关闭 */
-        float grav_sign_  = 1.0f;   /* 重力补偿方向 */
-        float dob_alpha_  = 0.05f;  /* 扰动观测器低通 */
-        float dob_gain_   = 0.0f;   /* 扰动补偿强度，0 = 关闭 */
-        float dob_yaw_    = 0.0f;   /* 扰动估计 */
+        float grav_ff_    = 0.0f;   
+        float grav_sign_  = 1.0f;   
+        float dob_alpha_  = 0.05f;  
+        float dob_gain_   = 0.0f;  
+        float dob_yaw_    = 0.0f;   
         float dob_pitch_  = 0.0f;
-        float rate_yaw_   = 0.0f;   /* 目标角速度（°/s），跟随模式用 */
+        float rate_yaw_   = 0.0f;   
         float rate_pitch_ = 0.0f;
 
         /* ---- 软限位（度） ---- */
