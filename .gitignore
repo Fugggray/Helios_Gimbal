@@ -1,2 +1,20 @@
-﻿# 原始 AI 会话数据（zstd 压缩二进制，不适合入库）
+# ===== 编译产物 =====
+build/
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.d
+
+# ===== AI 会话原始数据（zstd 二进制）=====
 *.jsonl.zstd
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+*.user
+Thumbs.db
+desktop.ini
