@@ -9,18 +9,20 @@
 #include "algro.hpp"
 #include "motor.hpp"
 #include "app_display.hpp"
+#include "app_comm.hpp"
 #include "app_control.hpp"
 
 /* 1 = 打开引脚探测 + 波特率扫描（约 20 秒启动）
    0 = 跳过，直接按 115200 干活（约 3 秒启动）
    代码保留，需要排障时改成 1 即可 */
-#define MOTOR_DIAG 0
+#define MOTOR_DIAG 1
 
 extern "C"
 {
 extern I2C_HandleTypeDef  hi2c1;
 extern UART_HandleTypeDef huart1;      /* 电机 1：PA9 = TX, PA10 = RX */
 extern UART_HandleTypeDef huart2;      /* yaw 电机：PA2 = TX, PA3 = RX */
+extern UART_HandleTypeDef huart3;      /* 蓝牙：PB10 = TX, PB11 = RX */
 }
 
 namespace
@@ -50,8 +52,13 @@ bsp::USART g_yaw_uart  (&huart2, g_yaw_rx_buf,   sizeof(g_yaw_rx_buf));
 module::Motor g_pitch(g_pitch_uart, {0x01, 3200, 100, 10, 200});
 module::Motor g_yaw  (g_yaw_uart,   {0x01, 3200, 100, 10, 200});
 
+/* 蓝牙（HC-05）：USART3 = PB10/PB11 */
+static uint8_t g_bt_rx_buf[64];
+bsp::USART     g_bt_uart(&huart3, g_bt_rx_buf, sizeof(g_bt_rx_buf));
+
 /* ---- 控制环：引用 algro 和两个电机（必须放在它们之后）---- */
 app::AppControl g_ctrl(g_algro, g_yaw, g_pitch);
+app::AppComm    g_comm(g_bt_uart, g_ctrl, g_algro);
 
 app::AppDisplay g_disp(g_oled, g_imu, g_algro);
 
@@ -201,11 +208,16 @@ uint32_t DiagScanBaud()
                 {
                     const uint8_t b = (uint8_t)(u->DR & 0xFFu);
 
-                    if (!(sr & USART_SR_ORE) && n < 4) { tmp[n++] = b; }
+                    /* 读 DR 已同时清 RXNE/ORE。F1 上 ORE 时 DR 里是
+                       "先前收到的那个字节"（有效），不能因为 ORE 就丢。 */
+                    if (n < 4) { tmp[n++] = b; }
                 }
             }
 
-            if (n >= 3 && tmp[n - 1] == 0x6B)
+            /* 必须收到【4 字节的 3A 应答】：地址 + 3A + 状态 + 6B。
+               只判"末尾是 0x6B 且长度>=3"会把自己发出去的查询
+               (= 01 3A 6B，正好 3 字节) 当成成功，得到假结果。 */
+            if (n == 4u && tmp[1] == 0x3A && tmp[3] == 0x6B)
             {
                 found = kBauds[i];
                 found_n = n;
@@ -353,9 +365,23 @@ extern "C" void App_Init(void)
     (void)DiagScanBaud();
 #endif
 
-    /* ---------- 两个串口都用裸寄存器定到 115200 ---------- */
-    RawSetup(&huart1);
-    RawSetup(&huart2);
+    /* ---------- 电机串口用裸寄存器定到 115200 ---------- */
+    RawSetup(&huart1);      /* pitch */
+    RawSetup(&huart2);      /* yaw   */
+
+    /* ---------- 蓝牙串口 ----------
+       HC-05 / HC-06 出厂默认是 9600，不先用 AT 命令改的话，
+       若这里设成 115200 就会完全收不到命令。
+       所以蓝牙单独用 9600，避免还要先接 USB-TTL 发 AT。
+       （如果模块已经改成 115200，把这里的 9600u 换成 115200u） */
+    {
+        USART_TypeDef* const u = huart3.Instance;
+
+        u->CR1 |= (USART_CR1_UE | USART_CR1_TE | USART_CR1_RE);
+
+        const uint32_t pclk1 = HAL_RCC_GetPCLK1Freq();   /* USART3 挂 APB1 */
+        u->BRR = (uint16_t)((pclk1 + 9600u / 2u) / 9600u);
+    }
 
     /* 关键：我们完全不用串口中断（收发都是裸寄存器轮询），
        但 CubeMX 在 MspInit 里使能了 USART1/USART3 中断。
@@ -364,6 +390,7 @@ extern "C" void App_Init(void)
        所以这里把串口中断关掉。 */
     HAL_NVIC_DisableIRQ(USART1_IRQn);
     HAL_NVIC_DisableIRQ(USART2_IRQn);
+    HAL_NVIC_DisableIRQ(USART3_IRQn);
 
     /* ---------- 唤醒电机 ----------
        电机不会跟着 STM32 复位。上一次运行结束时我们把它们置成了
@@ -493,8 +520,23 @@ extern "C" void App_Init(void)
 
     if (all_ready)
     {
-        g_ctrl.SetTarget(0.0f, 0.0f);      /* 目标：回零（增稳模式） */
-        g_ctrl.Enable(true);               /* 上力矩 */
+        /* 软限位（按机械行程给，先保守） */
+        g_ctrl.SetLimits(-120.0f, 120.0f, -45.0f, 45.0f);
+
+        /* 前馈初值：先全关（0），避免未标定的补偿反而引入抖动。
+           调好基本 PD 之后用蓝牙命令逐项打开：
+             G <rpm>            重力前馈
+             D <gain> <alpha>   扰动观测器 */
+        g_ctrl.SetGravityFf(0.0f, 1.0f);
+        g_ctrl.SetDob(0.0f, 0.05f);
+
+        /* 注意：Enable(true) 会把目标对齐到【当前姿态】，
+           这样上力矩的瞬间不会往老目标猛拉。
+           要回零请在使能之后发蓝牙命令 H。 */
+        g_ctrl.SetTarget(0.0f, 0.0f);
+        g_ctrl.Enable(true);
+
+        g_comm.Boot();
     }
 
     HAL_Delay(1500);
