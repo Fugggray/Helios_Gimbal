@@ -50,7 +50,9 @@ namespace module
     {
     public:
         Motor(bsp::USART& uart, const MotorConfig& config);
-        ~Motor();
+        /* 不写析构函数：成员只有一个引用和一个 POD 结构体，
+           编译器生成的平凡析构就够了。一旦在这里声明而不定义，
+           静态析构代码会引用到它 → 链接报 undefined reference。 */
 
         bsp::ErrorCode Ping(MotorInfo& out);
         bsp::ErrorCode Init();
@@ -84,27 +86,19 @@ namespace module
         fault_reason         fault()        const { return fault_reason_;}
         bool                 Isready()      const {return status_ == MotorStatus::ready;}
 
-        static void OnUartFrame(const uint8_t* data, uint16_t len);
-
-        bsp::ErrorCode ClearFault();
-
     private:
         enum class ParamId : uint8_t
         {Microstep, ClosedLoopCurrent, OpenLoopCurrent,
         MotorDirection, MotorType, PostionWindow, Heartbeat};
 
         bsp::ErrorCode SendEnable(bool on);
-        bsp::ErrorCode SendPos(int32_t pos_raw, uint16_t limited_rpm);
         bsp::ErrorCode SendVel(int16_t target_rpm);
-        bsp::ErrorCode SendHoming();
-        bsp::ErrorCode SendStop();
         bool WaitFrame(uint32_t timeout_ms);
 
         bsp::ErrorCode SendParam(ParamId id, uint32_t value, bool store);
         bsp::ErrorCode ReadHomingStatus(uint8_t& out);
         bsp::ErrorCode SendFrame(const uint8_t* logical, uint8_t len);
 
-        static Motor* Lookup(uint8_t node_id);
         void EnterFault(fault_reason reason);
         void UpdateFeedback(const uint8_t* data, uint8_t len, uint32_t now);
 
@@ -112,23 +106,20 @@ namespace module
         MotorConfig  config_;
         MotorFeedback feedback_{};
         MotorStatus  status_ = MotorStatus::offline;
-        uint8_t      last_code_ = 0;   /* 最近一帧的功能码，用于判别"某条命令有没有被应答" */
+        uint8_t      last_code_ = 0;  
         uint32_t last_feedback_ms_ = 0;
         bool zeroed_ = false;
         bool enabled_ = false;
         volatile bool rx_flag_ = false;
         fault_reason fault_reason_ = fault_reason::none;
 
-        uint8_t  acc_[16]  = {0};     /* Pump 的组帧缓冲 */
+        uint8_t  acc_[16]  = {0};     
         uint8_t  acc_len_  = 0;
-        uint16_t dbg_rx_   = 0;       /* 诊断用：收到的字节计数 */
+        uint16_t dbg_rx_   = 0;       
 
-        /* 最近一次发送的内容：用来过滤"自己的回声"
-           （TX 若串到 RX 上，会把发出去的字节当成电机的应答） */
         uint8_t  tx_buf_[16] = {0};
         uint8_t  tx_len_     = 0;
 
-        /* 诊断：最近切出来的一帧 */
         uint8_t  dbg_frame_[4] = {0};
         uint8_t  dbg_frame_len_ = 0;
     };

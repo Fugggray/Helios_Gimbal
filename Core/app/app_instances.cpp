@@ -12,10 +12,7 @@
 #include "app_comm.hpp"
 #include "app_control.hpp"
 
-/* 1 = 打开引脚探测 + 波特率扫描（约 20 秒启动）
-   0 = 跳过，直接按 115200 干活（约 3 秒启动）
-   代码保留，需要排障时改成 1 即可 */
-#define MOTOR_DIAG 1
+#include "app_diag.hpp"
 
 extern "C"
 {
@@ -113,128 +110,6 @@ void I2C1_BusRecover()
     HAL_I2C_Init(&hi2c1);
 }
 
-#if MOTOR_DIAG
-void DiagLine(uint32_t hold_ms)
-{
-    GPIO_InitTypeDef gi = {0};
-    gi.Pin   = GPIO_PIN_10;
-    gi.Mode  = GPIO_MODE_INPUT;
-    gi.Speed = GPIO_SPEED_FREQ_HIGH;
-
-    gi.Pull = GPIO_PULLDOWN;
-    HAL_GPIO_Init(GPIOA, &gi);
-    HAL_Delay(3);
-    const uint8_t d = (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_10) == GPIO_PIN_SET) ? 1u : 0u;
-
-    gi.Pull = GPIO_PULLUP;
-    HAL_GPIO_Init(GPIOA, &gi);
-    HAL_Delay(3);
-    const uint8_t u = (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_10) == GPIO_PIN_SET) ? 1u : 0u;
-
-    HAL_UART_DeInit(&huart1);
-    HAL_UART_Init(&huart1);
-
-    g_oled.OLED_Clear();
-    g_oled.OLED_ShowString(0, 0, "PA10", kFont);
-    g_oled.OLED_ShowString(48, 0, "D", kFont);
-    g_oled.OLED_ShowNum(64, 0, d, 1, kFont);
-    g_oled.OLED_ShowString(80, 0, "U", kFont);
-    g_oled.OLED_ShowNum(96, 0, u, 1, kFont);
-    g_oled.OLED_ShowString(0, 16, (d == 1u) ? "TX ACTIVE" : "TX NO DRIVE", kFont);
-    g_oled.OLED_Update();
-    HAL_Delay(hold_ms);
-}
-
-uint32_t DiagScanBaud()
-{
-    static const uint32_t kBauds[9] = {115200, 9600, 19200, 25000, 38400,
-                                       57600, 256000, 512000, 921600};
-
-    const uint32_t pclk2 = HAL_RCC_GetPCLK2Freq();
-    USART_TypeDef* const u = huart1.Instance;
-
-    uint32_t found   = 0;
-    uint16_t found_n = 0;
-    uint8_t  found_buf[4] = {0, 0, 0, 0};
-
-    u->CR1 |= (USART_CR1_UE | USART_CR1_TE | USART_CR1_RE);
-
-    for (uint8_t i = 0; i < 9 && found == 0; ++i)
-    {
-        u->BRR = (uint16_t)((pclk2 + kBauds[i] / 2u) / kBauds[i]);
-
-        for (uint8_t a = 0; a < 2 && found == 0; ++a)
-        {
-            const uint8_t addr = (a == 0) ? 0x01u : 0x00u;
-            const uint8_t q[3] = {addr, 0x3A, 0x6B};
-
-            for (uint8_t t = 0; t < 4; ++t)
-            {
-                if (u->SR & (USART_SR_RXNE | USART_SR_ORE)) { (void)u->DR; }
-                else { break; }
-            }
-
-            for (uint8_t k = 0; k < 3; ++k)
-            {
-                uint32_t guard = 200000u;
-                while (!(u->SR & USART_SR_TXE) && --guard) { }
-                u->DR = q[k];
-            }
-
-            uint16_t n = 0;
-            uint8_t  tmp[4] = {0, 0, 0, 0};
-
-            for (uint32_t spin = 0; spin < 700000u && n < 4; ++spin)
-            {
-                const uint32_t sr = u->SR;
-
-                if (sr & (USART_SR_RXNE | USART_SR_ORE))
-                {
-                    const uint8_t b = (uint8_t)(u->DR & 0xFFu);
-
-                    
-                    if (n < 4) { tmp[n++] = b; }
-                }
-            }
-
-          
-            if (n == 4u && tmp[1] == 0x3A && tmp[3] == 0x6B)
-            {
-                found = kBauds[i];
-                found_n = n;
-                found_buf[0] = tmp[0];
-                found_buf[1] = tmp[1];
-                found_buf[2] = tmp[2];
-                found_buf[3] = tmp[3];
-            }
-        }
-    }
-
-    g_oled.OLED_Clear();
-
-    if (found != 0)
-    {
-        g_oled.OLED_ShowString(0, 0, "BAUD", kFont);
-        g_oled.OLED_ShowNum(48, 0, found, 6, kFont);
-        g_oled.OLED_ShowString(0, 16, "N", kFont);
-        g_oled.OLED_ShowNum(16, 16, found_n, 2, kFont);
-
-        for (uint8_t i = 0; i < found_n && i < 4; ++i)
-        {
-            g_oled.OLED_ShowNum((int16_t)(i * 30), 32, found_buf[i], 3, kFont);
-        }
-    }
-    else
-    {
-        g_oled.OLED_ShowString(0, 0, "NO FRAME", kFont);
-    }
-
-    g_oled.OLED_Update();
-    HAL_Delay(8000);
-
-    return found;
-}
-#endif /* MOTOR_DIAG */
 
 void App_Display_Task(void const* argument)
 {
@@ -308,13 +183,14 @@ extern "C" void App_Init(void)
     ShowResult(64, 0, r_oled);
     g_oled.OLED_Update();
 
+#if (DIAG_LEVEL >= 1)
     {
         g_oled.OLED_ShowString(0, 16, "SCAN", kFont);
 
         uint8_t cnt = 0;
         for (uint8_t a = 0x08; a < 0x78 && cnt < 3; ++a)
         {
-            if (HAL_I2C_IsDeviceReady(&hi2c1, (uint16_t)(a << 1), 2, 3) == HAL_OK)
+            if (HAL_I2C_IsDDeviceReady(&hi2c1, (uint16_t)(a << 1), 2, 3) == HAL_OK)
             {
                 g_oled.OLED_ShowNum((int16_t)(40 + cnt * 32), 16, a, 3, kFont);
                 ++cnt;
@@ -325,6 +201,7 @@ extern "C" void App_Init(void)
         g_oled.OLED_Update();
         HAL_Delay(4000);
     }
+#endif
   
 
     const bsp::ErrorCode r_imu = g_imu.Init();
@@ -334,9 +211,9 @@ extern "C" void App_Init(void)
     ShowResult(64, 16, r_imu);
     g_oled.OLED_Update();
 
-#if MOTOR_DIAG
-    DiagLine(8000);
-    (void)DiagScanBaud();
+#if (DIAG_LEVEL >= 2)
+    DiagLine(g_oled, 2500u);          
+    (void)DiagScanBaud(g_oled, 2500u);
 #endif
 
     RawSetup(&huart1);      /* pitch */
@@ -434,6 +311,7 @@ extern "C" void App_Init(void)
     (void)ping2_ok;
 
    
+#if (DIAG_LEVEL >= 1)
     g_oled.OLED_Clear();
     g_oled.OLED_ShowString(0, 0, "RX", kFont);
     g_oled.OLED_ShowNum(24, 0, rx1_max, 3, kFont);
@@ -455,6 +333,7 @@ extern "C" void App_Init(void)
 
     g_oled.OLED_Update();
     HAL_Delay(6000);
+#endif
 
     if (r_imu == bsp::ErrorCode::OK)
     {

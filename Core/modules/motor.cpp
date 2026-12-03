@@ -42,7 +42,6 @@ namespace
     constexpr uint8_t  kDirection   = 0;
     constexpr uint32_t  kHomingTime   = 10000;      
 
-    module::Motor* g_registry[256] = {nullptr};
     int32_t DagToRaw(int32_t ppr, float dag)
     {
         return static_cast<int32_t>(dag * ppr / 360.0f);
@@ -58,20 +57,8 @@ namespace module
    
     
      Motor::Motor(bsp::USART& uart, const MotorConfig& config) : uart_(uart), config_(config)
-     {
-        g_registry[config_.node_id] = this;
+     {       
      };
-   
-
-     Motor::~Motor()
-     {
-        if( g_registry[config_.node_id] == this)
-        {
-             g_registry[config_.node_id] = nullptr;
-        }
-     }
-   
-
      bsp::ErrorCode Motor::Init()
      {       
         if(Enable(false) != bsp::ErrorCode::OK)
@@ -403,15 +390,6 @@ namespace module
         }
     }
 
-    void Motor::OnUartFrame(const uint8_t* data, uint16_t len)
-    {
-        if (data == nullptr || len < 3) { return; }
-
-        Motor* m = g_registry[data[0]];
-        if (m == nullptr) { return; }
-
-        m->UpdateFeedback(data + 1, (uint8_t)(len - 1), HAL_GetTick());
-    }
     void Motor::UpdateFeedback(const uint8_t* d, uint8_t len, uint32_t now)
 {
     if (len < 2) return;                   
