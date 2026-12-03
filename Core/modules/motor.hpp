@@ -50,9 +50,6 @@ namespace module
     {
     public:
         Motor(bsp::USART& uart, const MotorConfig& config);
-        /* 不写析构函数：成员只有一个引用和一个 POD 结构体，
-           编译器生成的平凡析构就够了。一旦在这里声明而不定义，
-           静态析构代码会引用到它 → 链接报 undefined reference。 */
 
         bsp::ErrorCode Ping(MotorInfo& out);
         bsp::ErrorCode Init();

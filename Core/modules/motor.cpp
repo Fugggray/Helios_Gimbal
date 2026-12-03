@@ -42,10 +42,8 @@ namespace
     constexpr uint8_t  kDirection   = 0;
     constexpr uint32_t  kHomingTime   = 10000;      
 
-    int32_t DagToRaw(int32_t ppr, float dag)
-    {
-        return static_cast<int32_t>(dag * ppr / 360.0f);
-    }
+    /* 原始脉冲 → 角度（度）。UpdateFeedback 里把电机反馈的位置换算用。
+       反向换算（度 → 脉冲）在 SetPos 里直接算，没有单独的函数。 */
     float RawToDag(uint16_t ppr, int32_t raw)
     {
         return static_cast<float>(raw) * 360.0f / ppr;

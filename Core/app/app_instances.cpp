@@ -75,8 +75,9 @@ void RawSetup(UART_HandleTypeDef* h)
 
 void I2C1_BusRecover()
 {
-    GPIO_InitTypeDef gi = {0};
+    GPIO_InitTypeDef gi{};      /* C++ 值初始化，等价于全 0，且不会触发缺字段警告 */
     gi.Mode  = GPIO_MODE_OUTPUT_OD;
+    gi.Pull  = GPIO_NOPULL;          /* 输出模式下 HAL 忽略此字段，显式写上以消警告 */
     gi.Speed = GPIO_SPEED_FREQ_HIGH;
 
     gi.Pin = GPIO_PIN_6;                     
@@ -190,7 +191,7 @@ extern "C" void App_Init(void)
         uint8_t cnt = 0;
         for (uint8_t a = 0x08; a < 0x78 && cnt < 3; ++a)
         {
-            if (HAL_I2C_IsDDeviceReady(&hi2c1, (uint16_t)(a << 1), 2, 3) == HAL_OK)
+            if (HAL_I2C_IsDeviceReady(&hi2c1, (uint16_t)(a << 1), 2, 3) == HAL_OK)
             {
                 g_oled.OLED_ShowNum((int16_t)(40 + cnt * 32), 16, a, 3, kFont);
                 ++cnt;
@@ -242,8 +243,7 @@ extern "C" void App_Init(void)
   
     module::MotorInfo mi1{};
     bsp::ErrorCode r_ping1 = bsp::ErrorCode::ERROR_TimeOut;
-    uint8_t ping1_ok = 0;
-    uint16_t rx1_max = 0;
+   uint16_t rx1_max = 0;
 
     for (uint8_t i = 0; i < 5; ++i)
     {
@@ -251,7 +251,7 @@ extern "C" void App_Init(void)
 
         if (g_pitch.RxByteCount() > rx1_max) { rx1_max = g_pitch.RxByteCount(); }
 
-        if (r_ping1 == bsp::ErrorCode::OK) { ping1_ok = i + 1; break; }
+        if (r_ping1 == bsp::ErrorCode::OK) { break; }
         HAL_Delay(60);
     }
 
@@ -276,8 +276,7 @@ extern "C" void App_Init(void)
    
     module::MotorInfo mi2{};
     bsp::ErrorCode r_ping2 = bsp::ErrorCode::ERROR_TimeOut;
-    uint8_t ping2_ok = 0;
-    uint16_t rx2_max = 0;
+   uint16_t rx2_max = 0;
 
     for (uint8_t i = 0; i < 5; ++i)
     {
@@ -285,7 +284,7 @@ extern "C" void App_Init(void)
 
         if (g_yaw.RxByteCount() > rx2_max) { rx2_max = g_yaw.RxByteCount(); }
 
-        if (r_ping2 == bsp::ErrorCode::OK) { ping2_ok = i + 1; break; }
+        if (r_ping2 == bsp::ErrorCode::OK) { break; }
         HAL_Delay(60);
     }
 
@@ -307,10 +306,7 @@ extern "C" void App_Init(void)
     ShowResult(64, 48, r_mot2);
     g_oled.OLED_Update();
 
-    (void)ping1_ok;
-    (void)ping2_ok;
-
-   
+  
 #if (DIAG_LEVEL >= 1)
     g_oled.OLED_Clear();
     g_oled.OLED_ShowString(0, 0, "RX", kFont);
@@ -351,13 +347,20 @@ extern "C" void App_Init(void)
 
     if (all_ready)
     {
-     
+        /* 软限位（按机械行程给，先保守） */
         g_ctrl.SetLimits(-120.0f, 120.0f, -45.0f, 45.0f);
 
-        
+        /* 前馈系数：0 = 关闭。调好基本 PD 之后再用蓝牙命令逐项打开：
+             G <rpm>            重力前馈
+             D <gain> <alpha>   扰动观测器 */
         g_ctrl.SetGravityFf(0.0f, 1.0f);
         g_ctrl.SetDob(0.0f, 0.05f);
-        g_ctrl.SetTarget(0.0f, 0.0f);
+
+        /* Enable(true) 内部会把目标对齐到【当前姿态】。
+           注意此刻 IMU 还没采样过（姿态全是 0），
+           所以效果等同于"目标 = 0°" —— 云台上电后会自己转回 0°。
+           如果想让它开机后保持原地不动，请在【第一帧 IMU 之后】
+           再调一次 SetTarget(当前角)，例如在控制任务里做一次对齐。 */
         g_ctrl.Enable(true);
 
         g_comm.Boot();

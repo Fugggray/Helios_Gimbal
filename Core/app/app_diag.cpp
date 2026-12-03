@@ -19,7 +19,7 @@ constexpr uint8_t kDiagFont = 16;
 /* 引脚电平探测：分辨"被驱动"和"悬空" */
 void DiagLine(module::Oled& oled, uint32_t hold_ms)
 {
-    GPIO_InitTypeDef gi = {0};
+    GPIO_InitTypeDef gi{};      /* C++ 值初始化，等价于全 0，且不会触发缺字段警告 */
     gi.Pin   = GPIO_PIN_10;
     gi.Mode  = GPIO_MODE_INPUT;
     gi.Speed = GPIO_SPEED_FREQ_HIGH;
